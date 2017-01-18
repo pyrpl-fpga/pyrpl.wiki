@@ -23,7 +23,7 @@ This way, your local changes are saved onto the 'stash', then you update your lo
        `...->C1->C2`  
        The second person finishes their work and wants to push, but can't because they need to update. The local repository for the second person looks like:  
        `...->C1->C3`  
-       If the pull is set to merge, the second persons repository will look like.
+       If the pull is set to merge, the second persons repository will look like.  
        `...->C1->C3->M1`  
        `      \      /`  
        `       ->C2->`  
