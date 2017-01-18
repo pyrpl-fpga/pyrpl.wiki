@@ -17,22 +17,14 @@ This way, your local changes are saved onto the 'stash', then you update your lo
     2. If you have a considerable amount of changes, we can accept the ugly merge commits. Just stay with 
 `git pull` and put the keyword 'merge' into the commit message. To understand what is going on, read the copy-paste from the above link (copy-paste follows): 
 
-    For example, two people are working on the same branch. The branch starts as:
-
-    `...->C1`
-
-    The first person finishes their work and pushes to the branch:
-
-    `...->C1->C2`
-
-    The second person finishes their work and wants to push, but can't because they need to update. The local repository for the second person looks like:
-
-    `...->C1->C3`
-
-    If the pull is set to merge, the second persons repository will look like.
-
-    `...->C1->C3->M1
-       \      /
-        ->C2->`
-
-    It will appear in the merge commit that the second person has committed all the changes from C2. Nevertheless, C2 remains in the git history and is not completely lost. This way, the merge commit accuratly represents the history of the branch. It just somehow spams you with information, so you should always use option a) when you can. 
+       For example, two people are working on the same branch. The branch starts as:  
+       `...->C1`  
+       The first person finishes their work and pushes to the branch:  
+       `...->C1->C2`  
+       The second person finishes their work and wants to push, but can't because they need to update. The local repository for the second person looks like:  
+       `...->C1->C3`  
+       If the pull is set to merge, the second persons repository will look like.
+       `...->C1->C3->M1'  
+       `      \      /'  
+       `       ->C2->`  
+       It will appear in the merge commit that the second person has committed all the changes from C2. Nevertheless, C2 remains in the git history and is not completely lost. This way, the merge commit accuratly represents the history of the branch. It just somehow spams you with information, so you should always use the former option 3.i when you can. 
