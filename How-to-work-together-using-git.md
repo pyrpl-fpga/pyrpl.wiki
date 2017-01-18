@@ -10,33 +10,32 @@ As soon as you are able to, please use the git command line instead of programs 
 
 you will frequenctly encounter conflicts. These are mostly easy to resolve. However, they will lead to an ugly history. This situation, along with the standard issue, is well described [on stackoverflow](http://stackoverflow.com/questions/8509396/git-pull-results-in-extraneous-merge-branch-messages-in-commit-log). There are two ways to deal with this:
 
-3.a If you have only minor changes that can be summarized in one commit, you should deal with this situation as follows
+    3.a If you have only minor changes that can be summarized in one commit, you should deal with this situation as follows
+        `git stash
+        git pull
+        git stash pop`
 
-`git stash`
-`git pull`
-`git stash pop`
+    This way, your local changes are saved onto the 'stash', then you update your local repository with the remote version that includes other developers' changes, and then you pop the stash onto that altered repository. The result is that only your own changes and the way you resolved the conflict will appear in the git history. 
 
-This way, your local changes are saved onto the 'stash', then you update your local repository with the remote version that includes other developers' changes, and then you pop the stash onto that altered repository. The result is that only your own changes and the way you resolved the conflict will appear in the git history. 
-
-3.b If you have a considerable amount of changes, we can accept the ugly merge commits. Just stay with 
+    3.b If you have a considerable amount of changes, we can accept the ugly merge commits. Just stay with 
 `git pull` and put the keyword 'merge' into the commit message. To understand what is going on, read the copy-paste from the above link (copy-paste follows): 
 
-For example, two people are working on the same branch. The branch starts as:
+    For example, two people are working on the same branch. The branch starts as:
 
-`...->C1`
+    `...->C1`
 
-The first person finishes their work and pushes to the branch:
+    The first person finishes their work and pushes to the branch:
 
-`...->C1->C2`
+    `...->C1->C2`
 
-The second person finishes their work and wants to push, but can't because they need to update. The local repository for the second person looks like:
+    The second person finishes their work and wants to push, but can't because they need to update. The local repository for the second person looks like:
 
-`...->C1->C3`
+    `...->C1->C3`
 
-If the pull is set to merge, the second persons repository will look like.
+    If the pull is set to merge, the second persons repository will look like.
 
-`...->C1->C3->M1`
-      `\      /`
-       `->C2->`
+    `...->C1->C3->M1
+       \      /
+        ->C2->`
 
-It will appear in the merge commit that the second person has committed all the changes from C2. Nevertheless, C2 remains in the git history and is not completely lost. This way, the merge commit accuratly represents the history of the branch. It just somehow spams you with information, so you should always use option a) when you can. 
+    It will appear in the merge commit that the second person has committed all the changes from C2. Nevertheless, C2 remains in the git history and is not completely lost. This way, the merge commit accuratly represents the history of the branch. It just somehow spams you with information, so you should always use option a) when you can. 
