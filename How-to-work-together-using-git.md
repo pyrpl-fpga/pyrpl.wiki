@@ -8,7 +8,10 @@ As soon as you are able to, please use the git command line instead of programs 
 `git pull`  
 you will frequenctly encounter conflicts. These are mostly easy to resolve. However, they will lead to an ugly history. This situation, along with the standard issue, is well described [on stackoverflow](http://stackoverflow.com/questions/8509396/git-pull-results-in-extraneous-merge-branch-messages-in-commit-log). There are two ways to deal with this:  
 
-    1. If you have only minor changes that can be summarized in one commit, you should deal with this situation as follows  
+    1. If you have only minor changes that can be summarized in one commit, you will be aware of this when you type 
+       `git fetch`  
+       `git status`
+       and you are shown that you are one or more commits behind the remote branch while only one or two local files are change. You should deal with this situation as follows  
        `git stash  `  
        `git pull  `  
        `git stash pop  `  
