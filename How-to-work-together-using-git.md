@@ -12,11 +12,9 @@ you will frequenctly encounter conflicts. These are mostly easy to resolve. Howe
 
 3.a If you have only minor changes that can be summarized in one commit, you should deal with this situation as follows
 
-`git stash
-
-git pull
-
-git stash pop`
+`git stash`
+`git pull`
+`git stash pop`
 
 This way, your local changes are saved onto the 'stash', then you update your local repository with the remote version that includes other developers' changes, and then you pop the stash onto that altered repository. The result is that only your own changes and the way you resolved the conflict will appear in the git history. 
 
