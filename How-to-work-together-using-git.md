@@ -8,9 +8,9 @@ As soon as you are able to, please use the git command line instead of programs 
 `git pull`  
 you will frequenctly encounter conflicts. These are mostly easy to resolve. However, they will lead to an ugly history. This situation, along with the standard issue, is well described [on stackoverflow](http://stackoverflow.com/questions/8509396/git-pull-results-in-extraneous-merge-branch-messages-in-commit-log). There are two ways to deal with this:  
 3.a If you have only minor changes that can be summarized in one commit, you should deal with this situation as follows  
-`       git stash  `
-       `git pull  `
-       `git stash pop  `
+       `git stash  `  
+       `git pull  `  
+       `git stash pop  `  
 this way, your local changes are saved onto the 'stash', then you update your local repository with the remote version that includes other developers' changes, and then you pop the stash onto that altered repository. The result is that only your own changes and the way you resolved the conflict will appear in the git history. 
 
     3.b If you have a considerable amount of changes, we can accept the ugly merge commits. Just stay with 
