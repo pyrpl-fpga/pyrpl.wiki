@@ -11,7 +11,7 @@ you will frequenctly encounter conflicts. These are mostly easy to resolve. Howe
        `git stash  `  
        `git pull  `  
        `git stash pop  `  
-this way, your local changes are saved onto the 'stash', then you update your local repository with the remote version that includes other developers' changes, and then you pop the stash onto that altered repository. The result is that only your own changes and the way you resolved the conflict will appear in the git history. 
+This way, your local changes are saved onto the 'stash', then you update your local repository with the remote version that includes other developers' changes, and then you pop the stash onto that altered repository. The result is that only your own changes and the way you resolved the conflict will appear in the git history. 
 
     3.b If you have a considerable amount of changes, we can accept the ugly merge commits. Just stay with 
 `git pull` and put the keyword 'merge' into the commit message. To understand what is going on, read the copy-paste from the above link (copy-paste follows): 
