@@ -1,3 +1,10 @@
+# Preliminaries
+
+While our project PyRPL is yet too small to make it necessary to define collaboration guidelines, we will just stick to the guidelines of the [Collective Code Construction Contract (C4)](https://rfc.zeromq.org/spec:22/C4/). In addition, if you would like to make a contribution to PyRPL, please do so by issuing a pull-request that we will merge. Your pull-request should pass unit-tests and be in PEP-8 style. 
+
+
+# Use git to collaborate on code
+
 As soon as you are able to, please use the git command line instead of programs such as gitHub, since their functionality is less accurate than the command line's. 
 
 1. Never work on the master branch. That way, you cannot compromise by mistake the functionality of the code that other people are using. 
