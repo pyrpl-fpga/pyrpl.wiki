@@ -10,12 +10,12 @@ It is recommended to read the definition of these two classes, but we summarize 
 - `init_module()`: initializes the module at startup. During this initialization, attributes can be initialized without overwriting config file values. Practical to use instead of `__init__` to avoid calling `super().__init__()` 
 - `_setup()`: sets up the module before a measurement. The metaclass of the module autogenerates a function like this:
 
-```def setup(self, **kwds):
-    """ *** docstring of function _setup ***
-    *** for attribute in self.setup_attributes:
-    print-attribute-docstring-here ****
-    """
-    self.set_setup_attributes(kwds)
+```def setup(self, **kwds):  
+    """ *** docstring of function _setup ***  
+    *** for attribute in self.setup_attributes:  
+    print-attribute-docstring-here ****  
+    """  
+    self.set_setup_attributes(kwds)  
     return self._setup()```
 
 This function gets autoconverted into setup(**kwds) with a docstring that explains the available in the dict kwds
