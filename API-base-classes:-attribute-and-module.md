@@ -16,7 +16,7 @@ It is recommended to read the definition of these two classes, but we summarize 
     print-attribute-docstring-here ****  
     """  
     self.set_setup_attributes(kwds)  
-    return self._setup()```
+    return self._setup()``````
 
 This function gets autoconverted into setup(**kwds) with a docstring that explains the available in the dict kwds
 
