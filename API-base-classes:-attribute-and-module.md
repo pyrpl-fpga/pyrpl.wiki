@@ -6,13 +6,13 @@ Modules are essentially collections of attributes that provide additional functi
 
 It is recommended to read the definition of these two classes, but we summarize the way they are used in practice by listing the important methods:
 
-class Module
-- init_module(): initializes the module at startup. To be used instead of __init__ (why dont we keep __init__ and call super(type(self), "__init__" to avoid having to document this?
+`class Module`
+- `init_module()`: initializes the module at startup. To be used instead of `__init__` (why dont we keep `__init__` and call `super(type(self), "__init__")` to avoid having to document this?
 
-- _setup(): sets up the module before a measurement. Why dont we keep it setup() and have it call super(...)?
+- `_setup()`: sets up the module before a measurement. Why dont we keep it `setup(**kwargs)` and have it call `super(...)`?
 
 - what else must be said
 
 
-class Attribute: 
+`class Attribute`: 
 ???
