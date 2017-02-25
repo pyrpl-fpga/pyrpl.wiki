@@ -106,4 +106,4 @@ separated in two categories:
 
    - Properties: the attributes that are only stored in the computer and that are not representing an FPGA register
 
-A common mistake is to use the Attribute class instead of the corresponding Register or Property class (FloatAttribute instead of FloatRegister or FloatProperty): this class is abstract since it doesn't define a set_value/get_value method to specify how the data is stored in practice.
+A common mistake is to use the Attribute class instead of the corresponding Register or Property class (FloatAttribute instead of FloatRegister or FloatProperty for instance): this class is abstract since it doesn't define a set_value/get_value method to specify how the data is stored in practice.
