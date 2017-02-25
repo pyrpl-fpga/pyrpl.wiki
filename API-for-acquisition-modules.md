@@ -32,11 +32,10 @@ public methods (All methods return immediately)
  - stop(): stops the current acquisition and restarts the averaging.
  - save_curve(): saves the currently averaged curve (or curves for scope)
 
- Public attributes:
- ------------------
+Public attributes:
+------------------
  - curve_name: name of the curve to create upon saving
  - avg: number of averages (not to confuse with averaging per point)
  - data_last: array containing the last curve acquired
  - data_averaged: array containing the current averaged curve
  - current_average: current number of averages
-"""
