@@ -21,7 +21,6 @@ The asynchronous mode is supported by a sub-object "run" of the module. When an 
 
 The full API of the "run" object is the followin.
 
-"""
 public methods (All methods return immediately)
 -----------------------------------------------
  - single(): performs an asynchronous acquisition of avg curves. The function returns a promise of the result: an object with a ready() function, and a get() function that blocks until data is ready.
