@@ -1,6 +1,6 @@
 Two concepts are central to almost any object in the API: Attributes and Modules. 
 
-Attributes are essentially variables witch are automatically synchronized between a number of devices, i.e. the value of an FPGA register, a config file to store the last setting on the harddisk, and possibly a graphical user interface. 
+Attributes are essentially variables which are automatically synchronized between a number of devices, i.e. the value of an FPGA register, a config file to store the last setting on the harddisk, and possibly a graphical user interface. 
 
 Modules are essentially collections of attributes that provide additional functions to usefully govern the interaction of the available attributes. 
 
