@@ -22,7 +22,7 @@ No support for averaging, or saving of curves is provided in synchronous mode
 ## Asynchronous mode
 The asynchronous mode is supported by a sub-object "run" of the module. When an asynchronous acquisition is running and the widget is visible, the current averaged data are automatically displayed. Also, the run object provides a function save_curve to store the current averaged curve on the hard-drive.
 
-The full API of the "run" object is the followin.
+The full API of the "run" object is the following.
 
 public methods (All methods return immediately)
 -----------------------------------------------
