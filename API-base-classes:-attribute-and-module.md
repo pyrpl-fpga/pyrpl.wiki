@@ -37,27 +37,32 @@ It is recommended to read the definition of these two classes, but we summarize 
      then calls _setup() to set the module ready for acquisition. This
      method is automatically created by ModuleMetaClass and it combines the
      docstring of individual setup_attributes with the docstring of _setup()
+     - free: sets the module owner to None, and brings the module back the
+     state before it was slaved equivalent to module.owner = None)
+
 
      Public attributes:
      ------------------
      - name: attributed based on _section_name at instance creation
      (also used as a section key in the config file)
      - states: the list of states available in the config file
-     - owner: (string) a module can be owned (reserved) by a user or another module.
-     the module is free if and only if owner is None
-     - free: sets the owner to None, and brings the module back the state before it was slaved
-     (equivalent to module.owner = None)
-     - pyrpl: recursively looks through parent modules until it reaches the pyrpl instance
+     - owner: (string) a module can be owned (reserved) by a user or another
+     module. The module is free if and only if owner is None
+     - pyrpl: recursively looks through parent modules until it reaches the
+     pyrpl instance
 
     class attributes to be implemented in derived class:
     ----------------------------------------------------
      - individual attributes (instances of BaseAttribute)
-     - _setup_attributes: attribute names that are touched by setup(**kwds)/saved/restored upon module creation
+     - _setup_attributes: attribute names that are touched by setup(**kwds)/
+     saved/restored upon module creation
      - _gui_attributes: attribute names to be displayed by the widget
-     - _callback_attributes: attribute_names that triggers a callback when their value is changed
-     in the base class, _callback just calls setup()
-     - _widget_class: class of the widget to use to represent the module in the gui (a child of ModuleWidget)
-     - _section_name: the name under which all instances of the class should be stored in the config file
+     - _callback_attributes: attribute_names that triggers a callback when
+     their value is changed in the base class, _callback just calls setup()
+     - _widget_class: class of the widget to use to represent the module in
+     the gui(a child of ModuleWidget)
+     - _section_name: the name under which all instances of the class should
+     be stored in the config file
 
     methods to implement in derived class:
     --------------------------------------
@@ -75,3 +80,5 @@ It is recommended to read the definition of these two classes, but we summarize 
 
             self.set_setup_attributes(kwds)
             return self._setup()
+     - _ownership_changed(old, new): this function is called when the module
+     owner changes it can be used to stop the acquisition for instance.
