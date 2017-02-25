@@ -92,12 +92,12 @@ BaseAttribute.
 
 An attribute is a field that can be set or get by several means:
 
-    - programmatically: module.attribute = value
+   - programmatically: module.attribute = value
 
-    - graphically: attribute.create_widget(module) returns a widget to
+   - graphically: attribute.create_widget(module) returns a widget to
       manipulate the value
 
-    - via loading the value in a config file for permanent value preservation
+   - via loading the value in a config file for permanent value preservation
 
 Of course, the gui/parameter file/actual values have to stay "in sync" each
 time the attribute value is changed.
