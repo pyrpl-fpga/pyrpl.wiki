@@ -10,8 +10,10 @@ The working principle in synchronous mode is the following:
 2. (optional) curve_ready(): returns True if the acquisition is finished, False otherwise.
 3. curve(timeout=None): returns a curve (numpy arrays). The function only returns when the acquisition is done, or a timeout occurs. The parameter timeout (only available for scope and specan) has the following meaning:
       If timeout>0:  timeout value in seconds
+
       If timeout<=0: returns immediately the current buffer without
                            checking for trigger status.
+
       If timeout is None: timeout is auto-set to twice the normal curve duration
 
 No support for averaging, or saving of curves is provided in synchronous mode
