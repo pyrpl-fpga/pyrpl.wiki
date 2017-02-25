@@ -99,9 +99,6 @@ An attribute is a field that can be set or get by several means:
 
    - via loading the value in a config file for permanent value preservation
 
-Of course, the gui/parameter file/actual values have to stay "in sync" each
-time the attribute value is changed.
-
 Attributes have a type (BoolAttribute, FloatAttribute...), and they are actually
 separated in two categories: 
 
