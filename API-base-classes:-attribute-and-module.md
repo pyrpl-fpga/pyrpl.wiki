@@ -6,24 +6,71 @@ Modules are essentially collections of attributes that provide additional functi
 
 It is recommended to read the definition of these two classes, but we summarize the way they are used in practice by listing the important methods:
 
-`class SoftwareModule (identical to BaseModule at the moment)`
-- setup_attributes: list of all attributes that are saved in the config file and that are accessible via setup(**kwds)
-- gui_attributes: list of all attributes that will appear in the gui
-- callback_attributes: list of attributes. When one of these is changed, 
+    A module is a component of pyrpl doing a specific task, such as e.g.
+    Scope/Lockbox/NetworkAnalyzer. The module can have a widget to interact
+    with it graphically.
 
-- `init_module()`: initializes the module at startup. During this initialization, attributes can be initialized without overwriting config file values. Practical to use instead of `__init__` to avoid calling `super().__init__()` 
-- `_setup()`: sets up the module before a measurement. The metaclass of the module autogenerates a function like this:
-```def setup(self, **kwds):  
-    """ *** docstring of function _setup ***  
-    *** for attribute in self.setup_attributes:  
-    print-attribute-docstring-here ****  
-    """  
-    self.set_setup_attributes(kwds)  
-    return self._setup()```
-- what else must be said?
-- pyrpl: reference to the Pyrpl object
-- 
+    It is composed of attributes (see attributes.py) whose values represent
+    the current state of the module (more precisely, the state is defined
+    by the value of all attributes in _setup_attributes)
 
+    The module can be slaved or freed by a user or another module. When the
+    module is freed, it goes back to the state immediately before being
+    slaved. To make sure the module is freed, use the syntax:
 
-`class Attribute`: 
-???
+    with pyrpl.mod_mag.pop('owner') as mod:
+            mod.do_something()
+
+    public methods
+    --------------
+     - get_setup_attributes(): returns a dict with the current values of
+     the setup attributes
+     - set_setup_attributes(**kwds): sets the provided setup_attributes
+     (setup is not called)
+     - save_state(name): saves the current "state" (using
+     get_setup_attribute) into the config file
+     - load_state(name): loads the state 'name' from the config file (setup
+     is not called by default)
+     - create_widget(): returns a widget according to widget_class
+     - setup(**kwds): first, performs set_setup_attributes(**kwds),
+     then calls _setup() to set the module ready for acquisition. This
+     method is automatically created by ModuleMetaClass and it combines the
+     docstring of individual setup_attributes with the docstring of _setup()
+
+     Public attributes:
+     ------------------
+     - name: attributed based on _section_name at instance creation
+     (also used as a section key in the config file)
+     - states: the list of states available in the config file
+     - owner: (string) a module can be owned (reserved) by a user or another module.
+     the module is free if and only if owner is None
+     - free: sets the owner to None, and brings the module back the state before it was slaved
+     (equivalent to module.owner = None)
+     - pyrpl: recursively looks through parent modules until it reaches the pyrpl instance
+
+    class attributes to be implemented in derived class:
+    ----------------------------------------------------
+     - individual attributes (instances of BaseAttribute)
+     - _setup_attributes: attribute names that are touched by setup(**kwds)/saved/restored upon module creation
+     - _gui_attributes: attribute names to be displayed by the widget
+     - _callback_attributes: attribute_names that triggers a callback when their value is changed
+     in the base class, _callback just calls setup()
+     - _widget_class: class of the widget to use to represent the module in the gui (a child of ModuleWidget)
+     - _section_name: the name under which all instances of the class should be stored in the config file
+
+    methods to implement in derived class:
+    --------------------------------------
+     - _init_module(): initializes the module at startup. During this
+     initialization, attributes can be initialized without overwriting config
+     file values. Practical to use instead of __init__ to avoid calling
+     super().__init__()
+     - _setup(): sets the module ready for acquisition/output with the
+     current attribute's values. The metaclass of the module autogenerates a
+     function like this:
+        def setup(self, **kwds):
+            *** docstring of function _setup ***
+            *** for attribute in self.setup_attributes:
+            print-attribute-docstring-here ****
+
+            self.set_setup_attributes(kwds)
+            return self._setup()
