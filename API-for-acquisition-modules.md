@@ -1,18 +1,30 @@
 # A proposal for a uniformized API for acquisition modules (Scope, SpecAn, NA)
 
-Acquisition modules have 2 modes of operation: the synchronous (or blocking) mode, and the asynchronous (or non-blocking mode). The working principle in synchronous mode is the following:
+Acquisition modules have 2 modes of operation: the synchronous (or blocking) mode, and the asynchronous (or non-blocking mode). The curves displayed in the graphical user interface are based on the asynchronous operation.
+
+
+## Synchronous mode:
+The working principle in synchronous mode is the following:
 
 1. setup(**kwds): kwds can be used to specify new attribute values (otherwise, the current values are used)
-2. curve(): returns a curve (numpy arrays). The function only returns 
- to call the setup function to launch the acquisition, 
+2. (optional) curve_ready(): returns True if the acquisition is finished, False otherwise.
+3. curve(timeout=None): returns a curve (numpy arrays). The function only returns when the acquisition is done, or a timeout occurs. The parameter timeout (only available for scope and specan) has the following meaning:
+      If timeout>0:  timeout value in seconds
+      If timeout<=0: returns immediately the current buffer without
+                           checking for trigger status.
+      If timeout is None: timeout is auto-set to twice the normal curve duration
 
-Create a sub-object of the instrument that only deals with asynchronous acquisition: scope.run.single(), scope.run.stop(), scope.run.avg, scope.run.data_averaged.
-I tend to favor the second option. A tentative API would be:
+No support for averaging, or saving of curves is provided in synchronous mode
+
+## Asynchronous mode
+The asynchronous mode is supported by a sub-object "run" of the module. When an asynchronous acquisition is running and the widget is visible, the current averaged data are automatically displayed. Also, the run object provides a function save_curve to store the current averaged curve on the hard-drive.
+
+The full API of the "run" object is the following. All methods return immediately.
 
 """
 public methods
 --------------
- - single(): performs an asynchronous acquisition of avg curves. The function could return a promise of the result: an object with a ready() function, and a get() function that blocks until data is ready.
+ - single(): performs an asynchronous acquisition of avg curves. The function returns a promise of the result: an object with a ready() function, and a get() function that blocks until data is ready.
  - continuous(): continuously acquires curves, and performs a moving average over the avg last ones.
  - pause(): stops the current acquisition without restarting the averaging
  - stop(): stops the current acquisition and restarts the averaging.
@@ -26,5 +38,3 @@ public methods
  - data_averaged: array containing the current averaged curve
  - current_average: current number of averages
 """
-
-I believe it is not crazy to use this API even in non-GUI mode, so it's only behind the signals that I would detect if the widget is visible or hidden to prevent unnecessary display of curves (If we want to go for this optimization, we need to make sure the curve is updated once the widget becomes visible again).
