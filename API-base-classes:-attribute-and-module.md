@@ -6,7 +6,7 @@ Modules are essentially collections of attributes that provide additional functi
 
 It is recommended to read the definition of these two classes, but we summarize the way they are used in practice by listing the important methods:
 
-## Module (see BaseModule in module.py)
+# Module (see BaseModule in module.py)
 
 A module is a component of pyrpl doing a specific task, such as e.g.
 Scope/Lockbox/NetworkAnalyzer. The module can have a widget to interact
@@ -85,19 +85,19 @@ methods to implement in derived class:
  owner changes it can be used to stop the acquisition for instance.
 
 
-## Attributes
+# Attributes
 
 The parameters of the modules are controlled by descriptors deriving from
 BaseAttribute.
 
 An attribute is a field that can be set or get by several means:
 
-      - programmatically: module.attribute = value
+    - programmatically: module.attribute = value
 
-      - graphically: attribute.create_widget(module) returns a widget to
-        manipulate the value
+    - graphically: attribute.create_widget(module) returns a widget to
+      manipulate the value
 
-      - via loading the value in a config file for permanent value preservation
+    - via loading the value in a config file for permanent value preservation
 
 Of course, the gui/parameter file/actual values have to stay "in sync" each
 time the attribute value is changed.
