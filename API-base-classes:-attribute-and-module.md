@@ -82,3 +82,6 @@ It is recommended to read the definition of these two classes, but we summarize 
             return self._setup()
      - _ownership_changed(old, new): this function is called when the module
      owner changes it can be used to stop the acquisition for instance.
+
+
+## Attributes
