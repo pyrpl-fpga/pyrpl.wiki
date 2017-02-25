@@ -42,8 +42,8 @@ public methods
  state before it was slaved equivalent to module.owner = None)
 
 
- Public attributes:
- ------------------
+Public attributes:
+------------------
  - name: attributed based on _section_name at instance creation
  (also used as a section key in the config file)
  - states: the list of states available in the config file
