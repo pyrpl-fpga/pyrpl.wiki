@@ -101,7 +101,7 @@ An attribute is a field that can be set or get by several means:
 Of course, the gui/parameter file/actual values have to stay "in sync" each
 time the attribute value is changed.
 
-Attributes have a type (BoolAttribute, FloatAttribute...), and they are actually abstract
+Attributes have a type (BoolAttribute, FloatAttribute...), and they are actually
 separated in two categories: 
 
    - Registers: the attributes that are stored in the FPGA itself
