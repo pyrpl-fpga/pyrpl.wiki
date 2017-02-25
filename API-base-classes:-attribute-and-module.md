@@ -6,6 +6,7 @@ Modules are essentially collections of attributes that provide additional functi
 
 It is recommended to read the definition of these two classes, but we summarize the way they are used in practice by listing the important methods:
 
+## BaseModule (see module.py)
     A module is a component of pyrpl doing a specific task, such as e.g.
     Scope/Lockbox/NetworkAnalyzer. The module can have a widget to interact
     with it graphically.
