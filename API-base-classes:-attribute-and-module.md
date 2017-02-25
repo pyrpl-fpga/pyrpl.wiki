@@ -90,9 +90,12 @@ The parameters of the modules are controlled by descriptors deriving from
 BaseAttribute.
 
 An attribute is a field that can be set or get by several means:
+
       - programmatically: module.attribute = value
+
       - graphically: attribute.create_widget(module) returns a widget to
         manipulate the value
+
       - via loading the value in a config file for permanent value preservation
 
 Of course, the gui/parameter file/actual values have to stay "in sync" each
@@ -100,6 +103,9 @@ time the attribute value is changed.
 
 Attributes have a type (BoolAttribute, FloatAttribute...), and they are actually abstract
 separated in two categories: 
+
    - Registers: the attributes that are stored in the FPGA itself
+
    - Properties: the attributes that are only stored in the computer and that are not representing an FPGA register
-A common mistake is to use the Attribute class instead of the corresponding Register or Property class: this class is abstract since it doesn't define a set_value/get_value method to specify how the data is stored in practice.
+
+A common mistake is to use the Attribute class instead of the corresponding Register or Property class (FloatAttribute instead of FloatRegister or FloatProperty): this class is abstract since it doesn't define a set_value/get_value method to specify how the data is stored in practice.
