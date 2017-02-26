@@ -9,8 +9,8 @@ _yml_content # YmlAttribute, the actual content to modify
 _yml_current_state_edit # which state is affected when _yml_content is touched
 
 2. Another possibility is to just use set/get functions:
-- module.set_yml(new_yml, state=None) # changes the yml code for state "state". If state is None, changes the current yml section and reloads it with _load_setup_attribute()
-- module.get_yml(state=None) # get the yml code for state state (current section if state is None)
+ - module.set_yml(new_yml, state=None) # changes the yml code for state "state". If state is None, changes the current yml    section and reloads it with _load_setup_attribute()
+ - module.get_yml(state=None) # get the yml code for state state (current section if state is None)
 Then, the BaseModuleWidget would just create the dialog to display and save yml code when the user requests it.
 
 I must say that I really prefer the second option because option 1 would be very hard to understand.
