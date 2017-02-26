@@ -2,7 +2,10 @@ To edit the yml config file sections while the program is running, I see 2 possi
 
 1. Make a YmlAttribute and a YmlWidget that complies with the general attribute<->attribut_widget logic.
 
-Moreover, if we want to edit different states of a module, a possible mechanism would be to implement 2 attributes: _yml_content # YmlAttribute, the actual content to modify
+Moreover, if we want to edit different states of a module, a possible mechanism would be to implement 2 attributes: 
+
+_yml_content # YmlAttribute, the actual content to modify
+
 _yml_current_state_edit # which state is affected when _yml_content is touched
 
 2. Another possibility is to just use set/get functions:
