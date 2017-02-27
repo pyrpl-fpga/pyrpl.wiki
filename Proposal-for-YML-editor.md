@@ -16,6 +16,7 @@ Moreover, we need to define if the YmlWidget is blocking for the rest of the pro
 ---> since the stage is a sub-section of the sequence, one would have to find complicated mechanisms to keep both "in-sync". 
 
 so options are:
+
 1. the blocking scenario: the whole gui is frozen while editing. There would simply be a button "save and close" at the bottom of the YmlEditor...
 
 2. Keep the yml editors non-blocking and add a button "refresh" that reloads the current file content next to the button "save" that saves the content to the file-->I think that would be at the same simple, clear and functional.
