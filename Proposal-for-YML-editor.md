@@ -13,5 +13,11 @@ Then, the BaseModuleWidget would just create the dialog to display and save yml 
 I must say that I really prefer the second option because option 1 would be very hard to understand.
 
 Moreover, we need to define if the YmlWidget is blocking for the rest of the program (I think it is called "modal"). That would avoid some naughty bugs, such as opening a yml editor for a stage while another editor is already open for the whole sequence.
----> since the stage is a sub-section of the sequence, one would have to find complicated mechanisms to keep both "in-sync". Hence, I would favor the blocking scenario if it is not too cumbersome to have the whole gui frozen while editing.
-There would simply be a button "save yml" at the bottom of the YmlEditor...
+---> since the stage is a sub-section of the sequence, one would have to find complicated mechanisms to keep both "in-sync". 
+
+so options are:
+1. the blocking scenario: the whole gui is frozen while editing. There would simply be a button "save and close" at the bottom of the YmlEditor...
+
+2. Keep the yml editors non-blocking and add a button "refresh" that reloads the current file content next to the button "save" that saves the content to the file-->I think that would be at the same simple, clear and functional.
+
+3. Make a big mess with timers and/or hooks in the memory trees to make sure the file content is always reloaded in the YML editor (needless to say it is not my favorite). 
