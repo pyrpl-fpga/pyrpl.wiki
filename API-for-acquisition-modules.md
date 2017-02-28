@@ -39,3 +39,7 @@ Public attributes:
  - data_last: array containing the last curve acquired
  - data_averaged: array containing the current averaged curve
  - current_average: current number of averages
+
+
+---> I also wonder if we really want to keep the running_state/running_continuous property (will be uniformized) inside the _setup_attribute. Big advantage: no risk of loading a state with a continuous acquisition running without noticing/big disadvantage: slaving/restoring a running module would also stop it...
+ 
