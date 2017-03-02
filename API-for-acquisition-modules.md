@@ -31,6 +31,7 @@ public methods (All methods return immediately)
  - pause(): stops the current acquisition without restarting the averaging
  - stop(): stops the current acquisition and restarts the averaging.
  - save_curve(): saves the currently averaged curve (or curves for scope)
+ - curve(): the currently averaged curve
 
 Public attributes:
 ------------------
