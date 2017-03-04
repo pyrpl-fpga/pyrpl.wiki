@@ -1,6 +1,8 @@
-Lockbox is the base class for all customizations of lockbox behavior. Any customized lockbox is implemented by defining a class that inherits from Lockbox. The soon-to-be-obsolete class Model and customized classes that derive from it are replaced by Lockbox. This is logical because all relevant model functionality has been migrated into derived InputSignal classes and because the user naturally searches all custom functions in the Lockbox object. 
+Lockbox is the base class for all customizations of lockbox behavior. Any customized lockbox is implemented by defining a class that inherits from Lockbox. This allows to add custom functionality to preexisting lockbox types and furthermore to easily overwrite the default functions of the lockbox API with custom behaviour. 
 
-Each time the Lockbox type (formerly model) is changed, through the API, the GUI or the configfile, a new Lockbox object is created from the corresponding derived class of Lockbox. This ensures that the Lockbox and all its signals are properly initialized. 
+The general way to implement a custom lockbox class is to modify custom_lockbox_example.py in the folder $PYRPL_USER_DIR$/lockbox. PyRPL will automatically search this directory for classes that have Lockbox as one base class and allow to select these by setting the corresponding class name in the property 'classname' of a Lockbox instance. 
+
+Each time the Lockbox type is changed in this way, (can happen through the API, the GUI or the configfile, i.e. `pyrpl.lockbox.classname = 'FabryPerot'`), a new Lockbox object is created from the corresponding derived class of Lockbox. This ensures that the Lockbox and all its signals are properly initialized. 
 
 To keep the API user-friendly, two things should be done
 - since Lockbox inherits from SoftwareModule, we must keep the namespace in this object minimum. That means, we should make a maximum of properties and methods hidden with the underscore-trick. 
