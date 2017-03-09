@@ -50,7 +50,7 @@ The subtlety here is that the loop.exec() function is blocking, and usully would
 
 # The hybrid approach
 
-A compromise is to use a QTimer that will stop 1 ms earlier, and then manually call processEvents for the remaining time. We get at the same time a low CPU load (as long as delay >> 1 ms), and a precise timing.
+A compromise is to use a QTimer that will stop 1 ms earlier, and then manually call processEvents for the remaining time. We get at the same time a low CPU load (as long as delay >> 1 ms, which is not completely verified here), and a precise timing.
 
     def my_sleep(delay):
         tic = default_timer()
