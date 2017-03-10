@@ -107,7 +107,7 @@ Still more or less identical (but remember that the big advantage compared to th
 
 # Async programming in python3(.5):
 
-A description of async programming in python 3.5 is given in this other section. To summarize, it is possible to use the Qt event loop as a backend for the beautiful syntax of coroutines in python 3 using quamash. Of course, because the quamash library is just a wrapper translating the new python asynchronous syntax into QTimers, there is no magic on the precision/efficiency side: for instance, the basic coroutine `asyncio.sleep` gives a result similar to "Running a local QEventLoop":
+A description of async programming in python 3.5 is given in [this](https://github.com/lneuhaus/pyrpl/wiki/Requirements-for-an-asynchronous-interface-compatible-with-python-3-asyncio) other section. To summarize, it is possible to use the Qt event loop as a backend for the beautiful syntax of coroutines in python 3 using quamash. Of course, because the quamash library is just a wrapper translating the new python asynchronous syntax into QTimers, there is no magic on the precision/efficiency side: for instance, the basic coroutine `asyncio.sleep` gives a result similar to "Running a local QEventLoop":
 
     async def sleep_coroutine(delay):
        await asyncio.sleep(delay)
