@@ -11,7 +11,7 @@ Calling time.sleep(delays) with delays ranging continuously from 0 to 5 ms gives
 
 ![](https://github.com/lneuhaus/pyrpl/blob/refactor_register_submoduleattribute/doc/benchmarks/images/without_timer/time.sleep.png)
 
-As stated in the doc, sleep never returns before the requested delay, however, it will at most return 1 ms too late. Moreover, we clearly have a problem because no qt events will be processed since the main thread is blocked by the current execution of time.sleep: for instance a timer's timeout will only be triggered once the sleep function has returned, this is what's causing freezing of the GUI when executing code in the jupyter console.
+As stated in the doc, sleep never returns before the requested delay, however, it will try its best not to return more than 1 ms too late. Moreover, we clearly have a problem because no qt events will be processed since the main thread is blocked by the current execution of time.sleep: for instance a timer's timeout will only be triggered once the sleep function has returned, this is what's causing freezing of the GUI when executing code in the jupyter console.
 
 ## Constantly calling APP.processEvents()
 
