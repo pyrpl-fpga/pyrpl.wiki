@@ -120,13 +120,14 @@ The idea behind async programming in python 3 is to avoid callbacks because they
     loop = quamash.QEventLoop()
     asyncio.set_event_loop(loop) # set the qt event loop as the loop to be used by asyncio
 
- 
-
 
     class Scope(object):
         async def run_single(self, avg):
-            await asyncio.sleep(1)
-            return rand(100)
+            y_avg = zeros(100)
+            for i in range(avg):
+                await asyncio.sleep(1)
+                y_avg+=rand(100)
+            return y_avg
 
     class SpecAn(object):
         scope = Scope()
@@ -231,7 +232,7 @@ Of course, because the quamash library is just a wrapper translating the new pyt
 But, obviously, we can play the same trick as before to make a precise enough coroutine:
 
 
-   async def sleep_coroutine(delay):
+    async def sleep_coroutine(delay):
        tic = default_timer()
        if delay>0.001:
            await asyncio.sleep(delay - 0.001)
