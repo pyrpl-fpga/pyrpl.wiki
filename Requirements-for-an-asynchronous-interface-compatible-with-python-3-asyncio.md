@@ -173,4 +173,39 @@ In this example, the user wants to ask _simultaneously_ the na and the scope for
     scope = Scope()
     na = Na()
 
-What I would like is to find a way to make the same happen without writing any line of code in pyrpl that is not valid python 2.7... More to come
+What I would like is to find a way to make the same happen without writing any line of code in pyrpl that is not valid python 2.7... Actually, it seems the following code does the trick:
+
+    try:
+        from asyncio import Future, ensure_future
+    except ImportError:
+        from concurrent.futures import Future
+
+    class MyFuture(Future):
+        def __init__(self):
+            super(MyFuture, self).__init__()
+            self.timer = QtCore.QTimer()
+            self.timer.timeout.connect(lambda : self.set_result(rand(100)))
+            self.timer.setSingleShot(True)
+            self.timer.setInterval(1000)
+            self.timer.start()
+
+        def _exit_loop(self, x):
+            self.loop.quit()
+
+        def result(self):
+            if not self.done():          
+                self.loop = QtCore.QEventLoop()
+                self.add_done_callback(self._exit_loop)
+                self.loop.exec_()
+            return super(MyFuture, self).result()
+
+    class AsyncScope(object):
+        def run_single(self, avg):
+            self.f = MyFuture()
+            return self.f
+
+    a = AsyncScope()
+
+
+
+
