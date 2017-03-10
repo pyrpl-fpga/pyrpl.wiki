@@ -36,14 +36,14 @@ We also see that the CPU load is quite high, even though we don't do anything bu
 
 A better solution, as advertised [here](https://doc.qt.io/archives/qq/qq27-responsive-guis.html#waitinginalocaleventloop), is to run a new version of the QEventLoop locally:
 
-def sleep_loop(delay):
-   loop = QtCore.QEventLoop()
-   timer = QtCore.QTimer()
-   timer.setInterval(delay*1000)
-   timer.setSingleShot(True)
-   timer.timeout.connect(loop.quit)
-   timer.start()
-   loop.exec() # la loop prend en charge elle-même l'évenement du timer qui va la faire mourir après delay. 
+    def sleep_loop(delay):
+       loop = QtCore.QEventLoop()
+       timer = QtCore.QTimer()
+       timer.setInterval(delay*1000)
+       timer.setSingleShot(True)
+       timer.timeout.connect(loop.quit)
+       timer.start()
+       loop.exec() # la loop prend en charge elle-même l'évenement du timer qui va la faire mourir après delay. 
 
 The subtlety here is that the loop.exec() function is blocking, and usully would never return. To force it to return after some time delay, we simply instanciate a QTimer and connect its timeout signal to the quit function of the loop. The timer's event is actually handled by the loop itself. We then get a much smaller CPU load, however, we go back to the situation where the intervals are only precise at the nearest millisecond.
 
