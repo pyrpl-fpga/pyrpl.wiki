@@ -222,7 +222,7 @@ Wonderful !! As a comparison, the same code written with QTimers (in practice, t
 
 Of course, because the quamash library is just a wrapper translating the new python asynchronous syntax into QTimers, there is no magic on the precision/efficiency side: for instance, the basic coroutine `asyncio.sleep` gives a result similar to "Running a local QEventLoop":
 
-   async def sleep_coroutine(delay):
+    async def sleep_coroutine(delay):
        await asyncio.sleep(delay)
 
 ![](https://github.com/lneuhaus/pyrpl/blob/refactor_register_submoduleattribute/doc/benchmarks/images/with_timer/asyncio_no_correction.png)
