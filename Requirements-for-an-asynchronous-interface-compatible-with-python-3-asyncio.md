@@ -120,4 +120,57 @@ In other words, if we want to stay python 2 compatible, we cannot use the syntac
 
 To make specifications a bit clearer, let's see an example of what a python 3 user should be allowed to do:
 
+    async def my_coroutine(n):
+        c1 = zeros(100)
+        c2 = zeros(100)
 
+        for i in range(n):
+            print("launching f")
+            f = asyncio.ensure_future(scope.run_single(1))
+            print("launching g")
+            g = asyncio.ensure_future(na.run_single(1))
+            print("=======")
+            c1+= await f
+            c2+= await g
+            print("f returned")
+            print("g returned")
+
+        return c1 + c2
+    
+    p = asyncio.ensure_future(my_coroutine(3))
+
+
+In this example, the user wants to ask _simultaneously_ the na and the scope for a single curve, and when both curves are ready, do something with them and move to the next iteration. The following python 3 classes would easily do the trick:
+
+
+    %pylab qt
+    import asyncio
+    import scipy.fftpack
+    import quamash
+    from PyQt4 import QtCore, QtGui
+    import asyncio
+    loop = quamash.QEventLoop()
+    asyncio.set_event_loop(loop) 
+
+
+    class Scope(object):
+        async def run_single(self, avg):
+            y_avg = zeros(100)
+            for i in range(avg):
+                await asyncio.sleep(1)
+                y_avg+=rand(100)
+            return y_avg
+
+
+    class Na(object):
+        async def run_single(self, avg):
+            y_avg = zeros(100)
+            for i in range(avg):
+                await asyncio.sleep(1)
+                y_avg+=rand(100)
+            return y_avg
+
+    scope = Scope()
+    na = Na()
+
+What I would like is to find a way to make the same happen without writing any line of code in pyrpl that is not valid python 2.7... More to come
