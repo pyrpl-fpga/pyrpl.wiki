@@ -6,3 +6,6 @@ A few useful links (from issue #85):
 `cd doc/sphinx`
 `sphinx-apidoc -f -o source/ ../../pyrpl/`
 `make html`
+
+Current version of autodoc:
+https://github.com/lneuhaus/pyrpl/blob/refactor_registers/doc/sphinx/build/html/pyrpl.html
