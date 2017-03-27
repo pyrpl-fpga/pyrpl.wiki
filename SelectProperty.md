@@ -2,7 +2,7 @@ Starting to rewrite SelectAttribute/Property
 
 Guidelines: 
 - Options must not be a bijection any more, but can be only an injection (multiple keys may correspond to the same value). 
-- Options can be given as a dict, an OrderedDict, a list (only for properties), or a callable object that takes 1 argument (instance=None) and returns a list or a dict. 
+- Options can be given as a dict, an OrderedDict, a list (only for properties - automatically converted into identity ordereddict), or a callable object that takes 1 argument (instance=None) and returns a list or a dict. 
 - Options can be changed at any time, and a change of options should trigger a change of the options in the gui. 
 - Options should be provided in the right order (no sorting is performed in order to not mess up the predefined order. Use pyrpl_utils.sorted_dict() to sort you options if you have no other preferrence. 
 
