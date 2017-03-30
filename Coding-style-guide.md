@@ -1,0 +1,20 @@
+## General guidelines
+We follow the recommendations from [PEP8](https://www.python.org/dev/peps/pep-0008/). 
+
+Concerning **line length**, we have tried to stick to the 79 characters allowed by PEP8 so far. However, since this definitely restricts the readability of our code, we will accept 119 characters in the future (but please keep this at least consistent within the entire function or class). See docstrings below. 
+
+Other interesting policies that we should gladly accept are given here. 
+[Django style guide](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/coding-style/)
+
+
+## Docstrings
+Since we use sphinx for automatic documentation generation, we must ensure consistency of docstrings with the formatter. 
+
+
+## Naming conventions
+* Capital letters for each new word in class names, such as `class TestMyClass(object):`.
+* Lowercase letters with underscores for functions, such as `def test_my_class():`.
+* Any methods or attributes of objects that might be visible in the user API (i.e. which are not themselves hidden) should serve an actual purpose, i.e. `pyrpl.lockbox.lock()`, `pyrpl.rp.iq.bandwidth` and so on. 
+* Any methods or attributes that are only used internally should be hidden from the API by preceeding the name with an underscore, such as `_hidden_attribute` or `_setup_something_for_the_measurement()`.
+* Anything that is expected to return immediately and does not require an argument should be a property, asynchronous function calls or one that must pass arguments are implemented as methods.
+* Anything that the user sees should have a docstring, any internal methods may have docstrings or lots of comments. Always prefer docstrings over comments if it makes sense. 
