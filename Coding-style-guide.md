@@ -10,7 +10,7 @@ Other interesting policies that we should gladly accept are given here.
 ## Docstrings
 Since we use sphinx for automatic documentation generation, we must ensure consistency of docstrings among all files in order to generate a nice documentation: 
 * follow [PEP257](https://www.python.org/dev/peps/pep-0257/) --- please read it **now**!!!
-* keep the maximum width of docstring lines to 79 characters
+* keep the maximum width of docstring lines to 79 characters (i.e. 79 characters counted from the first non-whitespace character of the line) 
 * stay consistent with existing docstrings
 * stick to the example below
     
