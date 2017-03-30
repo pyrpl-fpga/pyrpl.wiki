@@ -9,3 +9,5 @@ A few useful links (from issue #85):
 
 Current version of autodoc:
 https://github.com/lneuhaus/pyrpl/blob/refactor_registers/doc/sphinx/build/html/pyrpl.html
+
+Follow the [code style guidelines for docstrings](https://github.com/lneuhaus/pyrpl/wiki/Coding-style-guide#docstrings).
