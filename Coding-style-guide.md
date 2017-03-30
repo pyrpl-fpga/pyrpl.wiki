@@ -38,7 +38,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
   
           def play_sound(self, channel, lowpass=True, volume=0.5):
               """
-              Start sending data of a scpoe channel to a speaker. 
+              Start sending data of a scope channel to a speaker. 
 
               parameters:
               channel -- scope channel to use as data input
