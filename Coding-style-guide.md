@@ -14,7 +14,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
 * stay consistent with existing docstrings
 * example:
 
-
+    
     class SoundScope(Module):
         """An oscilloscope that converts traces into sound
           
