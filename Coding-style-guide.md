@@ -14,9 +14,9 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
 * stay consistent with existing docstrings
 * stick to the example below
     
-    
+      
     class SoundScope(Module):  
-        """An oscilloscope that converts traces into sound
+        """An oscilloscope that converts traces into sound  
           
         Public instance methods:
         play_sound: start sending data to speaker
