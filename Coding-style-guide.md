@@ -16,23 +16,23 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
     
       
       class SoundScope(Module):  
-        """An oscilloscope that converts traces into sound  
+          """An oscilloscope that converts traces into sound  
           
-        Public instance methods:
-        play_sound: start sending data to speaker
-        stop: stop the sound output
-        """
-
-        def play_sound(self, channel, volume=0.5):
-            """ send the data of a scpoe channel to speaker
-
-            parameters:
-            channel -- scope channel to use for sound output
-            volume -- volume for sound output (default 0.5)
-
-            returns:
-            None
-            """
+          Public instance methods:
+          play_sound: start sending data to speaker
+          stop: stop the sound output
+          """
+  
+          def play_sound(self, channel, volume=0.5):
+              """ send the data of a scpoe channel to speaker
+  
+              parameters:
+              channel -- scope channel to use for sound output
+              volume -- volume for sound output (default 0.5)
+  
+              returns:
+              None
+              """
 
  
 ## Naming conventions
