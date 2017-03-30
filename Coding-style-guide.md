@@ -13,6 +13,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
 * keep the maximum width of docstring lines to 79 characters
 * stay consistent with existing docstrings
 * example:
+
     class SoundScope(Module):
         """An oscilloscope that converts traces into sound
           
@@ -33,7 +34,6 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
             """
 
  
-
 ## Naming conventions
 * Capital letters for each new word in class names, such as `class TestMyClass(object):`.
 * Lowercase letters with underscores for functions, such as `def test_my_class():`.
