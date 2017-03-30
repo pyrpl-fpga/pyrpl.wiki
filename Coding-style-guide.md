@@ -19,9 +19,15 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
           """
           An oscilloscope that converts measured data into sound  
           
-          Public instance methods:
+          Methods:
           play_sound: start sending data to speaker
           stop: stop the sound output
+          
+          Attributes:
+          volume: current volume
+          channel: current channel
+          current_state: one of current_state_options
+          current_state_options: ['playing', 'stopped']
           """
   
           def play_sound(self, channel, lowpass=True, volume=0.5):
