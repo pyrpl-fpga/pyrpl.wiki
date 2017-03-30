@@ -19,6 +19,12 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
           """
           An oscilloscope that converts measured data into sound.
           
+          The oscilloscope works by acquiring the data from the redpitaya scope
+          implemented in pyrpl/fpga/rtl/red_pitaya_scope_block.v, subsequent
+          conversion through the commonly-known Kolmogorov-Audio algorithm 
+          (http://www.wikipedia.org/Kolmogorov) and finally outputting sound 
+          with the python package "PyAudio". 
+
           Methods:
           play_sound: start sending data to speaker
           stop: stop the sound output
@@ -33,7 +39,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
           def play_sound(self, channel, lowpass=True, volume=0.5):
               """
               Start sending data of a scpoe channel to a speaker. 
-  
+
               parameters:
               channel -- scope channel to use as data input
               lowpass -- turns on a 10 kHz lowpass filter before 
