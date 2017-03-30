@@ -15,7 +15,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
 * stick to the example below
     
       
-    class SoundScope(Module):  
+      class SoundScope(Module):  
         """An oscilloscope that converts traces into sound  
           
         Public instance methods:
