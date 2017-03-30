@@ -17,7 +17,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
       
       class SoundScope(Module):  
           """
-          An oscilloscope that converts measured data into sound  
+          An oscilloscope that converts measured data into sound.
           
           Methods:
           play_sound: start sending data to speaker
@@ -32,7 +32,7 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
   
           def play_sound(self, channel, lowpass=True, volume=0.5):
               """
-              send the data of a scpoe channel to speaker
+              Start sending data of a scpoe channel to a speaker. 
   
               parameters:
               channel -- scope channel to use as data input
