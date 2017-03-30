@@ -36,6 +36,10 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
   
               returns:
               None
+              
+              exceptions:
+              NotImplementedError -- the given channel is not available
+              CannotHearAnythingException -- selected volume is too loud
               """
 
  
