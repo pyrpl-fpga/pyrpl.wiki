@@ -27,32 +27,32 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
           with the python package "PyAudio". 
 
           Methods:
-          play_sound: start sending data to speaker
-          stop: stop the sound output
+              play_sound -- start sending data to speaker
+              stop -- stop the sound output
           
           Attributes:
-          volume: current volume
-          channel: current channel
-          current_state: one of current_state_options
-          current_state_options: ['playing', 'stopped']
+              volume -- current volume
+              channel -- current channel
+              current_state -- one of current_state_options
+              current_state_options -- ['playing', 'stopped']
           """
   
           def play_sound(self, channel, lowpass=True, volume=0.5):
               """
               Start sending data of a scope channel to a speaker. 
 
-              parameters:
-              channel -- scope channel to use as data input
-              lowpass -- turns on a 10 kHz lowpass filter before 
-                         data sent to the output (default True)
-              volume -- volume for sound output (default 0.5)
+              Args:
+                  channel (int) -- scope channel to use as data input
+                  lowpass (bool) -- turns on a 10 kHz lowpass filter before 
+                             data sent to the output (default True)
+                  volume (float, optional) -- volume for sound output (default 0.5)
   
-              returns:
-              None
+              Returns:
+                  None
               
-              exceptions:
-              NotImplementedError -- the given channel is not available
-              CannotHearAnythingException -- selected volume is too loud
+              Exceptions:
+                  NotImplementedError -- the given channel is not available
+                  CannotHearAnythingException -- selected volume is too loud
               """
 
  
