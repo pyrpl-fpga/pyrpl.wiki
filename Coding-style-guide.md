@@ -12,8 +12,8 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
 * follow [PEP257](https://www.python.org/dev/peps/pep-0257/) --- please read it **now**!!!
 * keep the maximum width of docstring lines to 79 characters
 * stay consistent with existing docstrings
-* example:
-
+* stick to the example below
+    
     
     class SoundScope(Module):
         """An oscilloscope that converts traces into sound
