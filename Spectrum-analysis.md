@@ -8,15 +8,32 @@ The spectrum analyzer in Pyrpl estimates the spectrum of internal or external si
 1. the DFT of individual segments is performed.
 1. The square modulus of the resulting periodograms are averaged to give the estimate of the spectrum, with the same size as the initial time-segments.
 
-A variant of this method is the [Welch](https://en.wikipedia.org/wiki/Welch%27s_method) method, in which the segments are allowed to be overlapping with each other. The advantage is that when a narrow windowing function (ie a large number of "points-per-bandwidth" in the frequency domain) is used, the points far from the center of the time-segments have basically no weight in the result. With overlapping segments, it is basically possible to move the meaningful part of the window over all the available data. This is the basic principle of real-time spectrum analyzers.
+A variant of this method is the [Welch](https://en.wikipedia.org/wiki/Welch%27s_method) method, in which the segments are allowed to be overlapping with each other. The advantage is that when a narrow windowing function (ie a large number of "points-per-bandwidth" in the frequency domain) is used, the points far from the center of the time-segments have basically no weight in the result. With overlapping segments, it is basically possible to move the meaningful part of the window over all the available data. This is the basic principle of real-time spectrum analyzers. This cannot be implemented "as is" since the longest adjacent time-traces at our disposal is 2^14 sample long.
 
-A possible future improvement, which would not require any change of the underlying FPGA code would be to apply the welch method with subsegments smaller than the initial scope traces: for instance we would extract 2^13 points subsegments, and we could shift the subsegment by up to 2^13 points. With such a method, even with an infinitely narrow windowing function, we would only "lose" half of the acquired data. This could be immediately implemented with the method implemented in [scipy](https://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.signal.welch.html).
+However, a possible improvement, which would not require any change of the underlying FPGA code would be to apply the welch method with subsegments smaller than the initial scope traces: for instance we would extract 2^13 points subsegments, and we could shift the subsegment by up to 2^13 points. With such a method, even with an infinitely narrow windowing function, we would only "loose" half of the acquired data. This could be immediately implemented with the Welch method implemented in [scipy](https://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.signal.welch.html).
 
 In the following, we discuss the normalization of windowing functions, and then, the basic principle of operation of the two modes "iq" and "baseband".
 
 ## iq mode
 
+In iq mode, the signal to measure is fed inside an iq module, and thus, multiplied by two sinusoids in quadrature with each other, and at the frequency `center_freq`. The resulting I and Q signals are then filtered by 4 first order filters in series with each other, with cutoff frequencies given by `span`. Finally, these signals are measured simultaneously with the 2 channels of the scope, and we form the complex time serie c_n = I_n + i Q_n. The procedure described above is applied to extract the periodogram from the complex time-serie.
+
+Since the data are complex, there are as many independent values in the FFT than in the initial data (in other words, negative frequencies are not redundant with positive frequency). In fact, the result is an estimation of the spectrum in the interval [center_freq - span/2, center_freq + span/2].
+
 ## baseband
+
+In baseband mode, the signal to measure is directly fed to the scope and the procedure described above is applied directly. Their are 2 consequences of the fact that the data are real:
+
+1. The negative frequency components are complex conjugated (and thus redundant) wrt the positive ones. We thus throw away the negative frequencies, and only get a measurement on the interval [0, span/2]
+1. The second scope channel can be used to measure another signal. 
+
+It is very interesting to measure simultaneously 2 signals, because we can look for correlations between them. In the frequency domains, these correlations are most easily represented by the cross-spectrum. We estimate the cross-spectrum by performing the product `conjugate(fft1)*fft2`, where `fft1` and `fft2` are the DFTs of the individual scope channels before taking their modulus square. 
+
+Hence, in baseband mode, the method `curve()` returns a 4x2^13 array with the following content:
+ - spectrum1
+ - spectrum2 
+ - real part of cross spectrum
+ - imaginary part of cross spectrum
 
 ## Proposal for a cleaner interface for spectrum analyzer:
 
