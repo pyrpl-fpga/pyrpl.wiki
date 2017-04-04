@@ -24,19 +24,23 @@ We can show that the Fourier transform of the time series a_n and windowing func
 
 F(a_n f_n)_m = A_m * F_m                [2]
 
-Let's first consider the case of a pure sinusoid a_n = sin(2 pi l n/N). The Fourier transform is A_m = delta(l-m). Hence, the fourier transform is given by F_(N-l). That is to say, if we measure a pure sinusoid with our setup, we get a peak that has the shape of the Fourier transform of the windowing function. If we want the maximum value of the peak to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 1. Since, the maximum of the windowing function is the DC-component F_0, we need to take:
+Let's first consider the case of a pure sinusoid a_n = sin(2 pi l n/N). The Fourier transform is A_m = delta(l-m). Hence, the fourier transform is given by F_(N-l). That is to say, if we measure a pure sinusoid with our setup, we get a peak that has the shape of the Fourier transform of the windowing function. If we want the maximum value of the peak to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 1. Since the maximum of the windowing function is the DC-component F_0, we need to take:
 
-1/N sum(f_n) = 1                       [3]
+F_0 = 1                                [3]
+
+or equivalently
+
+1/N sum(f_n) = 1                       [4]
 
 On the other hand, let's consider a white Gaussian noise with variance 1. From Wiener Khintchine theorem, it should correspond to a flat spectrum of value 2 pi. From equation [2], since the variance of A_m fulfills Wiener Khintchine theorem, we deduce that the windowing function should fulfill:
 
-sum(F_m^2) = 1                       [4]
+sum(F_m^2) = 1                       [5]
 
-Using Parseval's theorem, this is equivalent to 
+Using Parseval's theorem, this is equivalent to
 
-sum(f_n^2) = 1                       [5]
+sum(f_n^2) = 1                       [6]
 
-It is interesting to note that eq. [3] and eq. [5] can be contradictory.
+It is interesting to note that eq. [4] and eq. [6] are usually contradictory. In fact, it simply means that different normalizations have to be taken when we measure noise spectral densities in Vpk^2/Hz or coherent signals in Vpk^2. If we take for simplicity a windowing function with a Fourier transform equal to 1 in the interval [-rbw/2, rbw/2] (such that [3] is automatically fulfilled) and 0 everywhere else, the only way to fulfill [5] is to take rbw = 1. Hence, for this particular choice of windowing function 
 
 ## IQ mode
 
