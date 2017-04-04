@@ -22,7 +22,7 @@ Since the data are complex, there are as many independent values in the FFT than
 
 ## baseband
 
-In baseband mode, the signal to measure is directly fed to the scope and the procedure described above is applied directly. Their are 2 consequences of the fact that the data are real:
+In baseband mode, the signal to measure is directly fed to the scope and the procedure described above is applied directly. There are 2 consequences of the fact that the data are real:
 
 1. The negative frequency components are complex conjugated (and thus redundant) wrt the positive ones. We thus throw away the negative frequencies, and only get a measurement on the interval [0, span/2]
 1. The second scope channel can be used to measure another signal. 
