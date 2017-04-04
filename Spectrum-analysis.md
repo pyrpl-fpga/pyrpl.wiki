@@ -10,17 +10,41 @@ The spectrum analyzer in Pyrpl estimates the spectrum of internal or external si
 
 A variant of this method is the [Welch](https://en.wikipedia.org/wiki/Welch%27s_method) method, in which the segments are allowed to be overlapping with each other. The advantage is that when a narrow windowing function (ie a large number of "points-per-bandwidth" in the frequency domain) is used, the points far from the center of the time-segments have basically no weight in the result. With overlapping segments, it is basically possible to move the meaningful part of the window over all the available data. This is the basic principle of real-time spectrum analyzers. This cannot be implemented "as is" since the longest adjacent time-traces at our disposal is 2^14 sample long.
 
-However, a possible improvement, which would not require any change of the underlying FPGA code would be to apply the welch method with subsegments smaller than the initial scope traces: for instance we would extract 2^13 points subsegments, and we could shift the subsegment by up to 2^13 points. With such a method, even with an infinitely narrow windowing function, we would only "loose" half of the acquired data. This could be immediately implemented with the Welch method implemented in [scipy](https://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.signal.welch.html).
+However, a possible improvement, which would not require any changes of the underlying FPGA code would be to apply the welch method with subsegments smaller than the initial scope traces: for instance we would extract 2^13 points subsegments, and we could shift the subsegment by up to 2^13 points. With such a method, even with an infinitely narrow windowing function, we would only "loose" half of the acquired data. This could be immediately implemented with the Welch method implemented in [scipy](https://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.signal.welch.html).
 
 In the following, we discuss the normalization of windowing functions, and then, the basic principle of operation of the two modes "iq" and "baseband".
 
-## iq mode
+## Normalization of windowing functions
+
+The Fourier transform of the series a_n is defined by
+
+A_m = 1/N sum(a_k exp(-2 i pi m k/N))   [1]
+
+We can show that the Fourier transform of the time series a_n and windowing function f_n, is the convolution of their Fourier Transform:
+
+F(a_n f_n)_m = A_m * F_m                [2]
+
+Let's first consider the case of a pure sinusoid a_n = sin(2 pi l n/N). The Fourier transform is A_m = delta(l-m). Hence, the fourier transform is given by F_(N-l). That is to say, if we measure a pure sinusoid with our setup, we get a peak that has the shape of the Fourier transform of the windowing function. If we want the maximum value of the peak to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 1. Since, the maximum of the windowing function is the DC-component F_0, we need to take:
+
+1/N sum(f_n) = 1                       [3]
+
+On the other hand, let's consider a white Gaussian noise with variance 1. From Wiener Khintchine theorem, it should correspond to a flat spectrum of value 2 pi. From equation [2], since the variance of A_m fulfills Wiener Khintchine theorem, we deduce that the windowing function should fulfill:
+
+sum(F_m^2) = 1                       [4]
+
+Using Parseval's theorem, this is equivalent to 
+
+sum(f_n^2) = 1                       [5]
+
+It is interesting to note that eq. [3] and eq. [5] can be contradictory.
+
+## IQ mode
 
 In iq mode, the signal to measure is fed inside an iq module, and thus, multiplied by two sinusoids in quadrature with each other, and at the frequency `center_freq`. The resulting I and Q signals are then filtered by 4 first order filters in series with each other, with cutoff frequencies given by `span`. Finally, these signals are measured simultaneously with the 2 channels of the scope, and we form the complex time serie c_n = I_n + i Q_n. The procedure described above is applied to extract the periodogram from the complex time-serie.
 
 Since the data are complex, there are as many independent values in the FFT than in the initial data (in other words, negative frequencies are not redundant with positive frequency). In fact, the result is an estimation of the spectrum in the interval [center_freq - span/2, center_freq + span/2].
 
-## baseband
+## Baseband
 
 In baseband mode, the signal to measure is directly fed to the scope and the procedure described above is applied directly. There are 2 consequences of the fact that the data are real:
 
