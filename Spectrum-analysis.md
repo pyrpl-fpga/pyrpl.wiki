@@ -2,7 +2,7 @@ This page summarizes how a spectrum is computed in PyRPL
 
 Inspiration comes from Oppenheim & Schaefer 1975 and from [Agilent](http://cp.literature.agilent.com/litweb/pdf/5952-0292.pdf)
 
-The spectrum analyzer in Pyrpl estimates the spectrum of internal or external signals by performing Fast-Fourier Transforms of traces recorded by the scope. Since in the current version of Pyrpl, the stream of data from the scope is made of discontiguous segments of 2**14 samples, we are currently using the [Bartlett](https://en.wikipedia.org/wiki/Bartlett%27s_method) method, which consists in the following steps:
+The spectrum analyzer in Pyrpl estimates the spectrum of internal or external signals by performing Fast-Fourier Transforms of traces recorded by the scope. Since in the current version of Pyrpl, the stream of data from the scope is made of discontiguous segments of 2^14 samples, we are currently using the [Bartlett](https://en.wikipedia.org/wiki/Bartlett%27s_method) method, which consists in the following steps:
 
 1. Each segment is multiplied by a symmetric window function of the same size.
 1. the DFT of individual segments is performed.
