@@ -16,3 +16,6 @@ I suggest the following return values for `curve()`:
  - In normal (iq-mode):  `curve()` returns a real valued 1D-array with the normal spectrum in `V_pk^2`
 
  - In baseband: `curve()` returns a 4xN/2-real valued array with `(spectrum1, spectrum2, cross_spectrum_real, cross_spectrum_imag)`. Otherwise, manipulating a complex array for the 2 real spectra is painful and inefficient.
+
+Leo:
+Seems okay to me. One can always add functions like spectrum1() or cross_spectrum_complex() which will take at most two lines. Same for the units, I won't insist on rms, its just a matter of multiplying sqrt(1/2). However, I suggest that we then have 3-4 buttons in the gui to select which spectra and cross-spectra are displayed. 
