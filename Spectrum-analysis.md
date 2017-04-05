@@ -20,17 +20,36 @@ The Fourier transform of the series a_n is defined by
 
 A_m = 1/N sum(a_k exp(-2 i pi m k/N))   [1]
 
-We can show that the Fourier transform of the time series a_n and windowing function f_n, is the convolution of their Fourier Transform:
+With this convention, we need to pay attention that the DC-component is for m=0, and the "negative frequencies" are actually located in the second half of the interval [N/2, N]. Indeed, we can show that because of the discretization, A_{N - m} = A_{-m}
 
-F(a_n f_n)_m = A_m * F_m                [2]
+We can also show that the Fourier transform of the product of time series a_n and windowing function f_n, is the convolution of their Fourier Transform:
 
-Let's first consider the case of a pure sinusoid a_n = cos(2 pi l n/N). The Fourier transform is A_m = (delta(l-m) + delta(l+m))/2. Hence, the Fourier transform is given by (F_(N-l) + F(l))/2. That is to say, if we measure a pure sinusoid with our setup, we get a peak that has the shape of the Fourier transform of the windowing function. If we want the maximum value of the peak to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 1. Since the maximum of the windowing function is the DC-component F_0, we need to take:
+FT(a_n f_n)_m = A_m * F_m                [2]
 
-F_0 = 1                                [3]
+Let's first consider the case of a pure sinusoid a_n = cos(2 pi l n/N). The Fourier transform is A_m = (delta(l-m) + delta(l+m))/2. Hence, the Fourier transform is given by 
+
+FT(a_n f_n) = (F_(N-l) + F(l))/2         [3]
+
+ Moreover, a reasonable windowing function will only have non-zero Fourier components on the few bins around DC, such that if we measure a pure sinusoid with a frequency far from 0, there wont be any significant overlap between the two terms, and we will measure 2 distinct peaks in the positive and negative frequency regions, each of them with the shape of the Fourier transform of the windowing function.
+
+### Normalization for coherent signals
+
+If we want the maximum value of the peaks to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 2. Since the maximum of the windowing function is the DC-component F_0, we need to take:
+
+F_0 = 2                                [4]
 
 or equivalently
 
-1/N sum(f_n) = 1                       [4]
+1/N sum(f_n) = 2                       [5]
+
+To be complete, if the sinusoid has a frequency close to 0, the two terms in [3] take significant values for the same values of frequency, and they will interfere with each other (since they are complex numbers). A consequence of that is that the phase of the signal, which reflects into the complex arguments of F_(N-l) and F(l) starts to play a significant role, and thus, the spectrum is not stationary anymore, but oscillates in time with the frequency of the signal. The oscillations are most visible on the DC bin, where they oscillate between 0 and F(0), with the dependence:
+
+|FT[a_n f_n]|^2 = 4 sin^2(2 pi l/N) [6]
+
+but the oscillation is also present, with a reduced contrast on the neighboring frequency bins. There is not much we can do about it, except maybe to correct to make sure the average value of the oscillations is 1 (instead of 2 in formula [6], due to the fact that negative and positive frequency components both contribute to the averaged spectrum in this regime).
+
+### Normalization for noise spectral density:
+
 
 On the other hand, let's consider a white Gaussian noise with variance 1. From Wiener Khintchine theorem, it should correspond to a flat spectrum of value 2 pi. From equation [2], since the variance of A_m fulfills Wiener Khintchine theorem, we deduce that the windowing function should fulfill:
 
