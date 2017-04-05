@@ -24,7 +24,7 @@ We can show that the Fourier transform of the time series a_n and windowing func
 
 F(a_n f_n)_m = A_m * F_m                [2]
 
-Let's first consider the case of a pure sinusoid a_n = cos(2 pi l n/N). The Fourier transform is A_m = (delta(l-m) + delta(l+m))/2. Hence, the fourier transform is given by F_(N-l). That is to say, if we measure a pure sinusoid with our setup, we get a peak that has the shape of the Fourier transform of the windowing function. If we want the maximum value of the peak to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 1. Since the maximum of the windowing function is the DC-component F_0, we need to take:
+Let's first consider the case of a pure sinusoid a_n = cos(2 pi l n/N). The Fourier transform is A_m = (delta(l-m) + delta(l+m))/2. Hence, the Fourier transform is given by (F_(N-l) + F(l))/2. That is to say, if we measure a pure sinusoid with our setup, we get a peak that has the shape of the Fourier transform of the windowing function. If we want the maximum value of the peak to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 1. Since the maximum of the windowing function is the DC-component F_0, we need to take:
 
 F_0 = 1                                [3]
 
