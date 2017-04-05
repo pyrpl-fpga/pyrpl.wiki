@@ -59,7 +59,13 @@ Using Parseval's theorem, this is equivalent to
 
 sum(f_n^2) = 1                       [6]
 
-It is interesting to note that eq. [4] and eq. [6] are usually contradictory. In fact, it simply means that different normalizations have to be taken when we measure noise spectral densities in Vpk^2/Hz or coherent signals in Vpk^2. If we take for simplicity a windowing function with a Fourier transform equal to 1 in the interval [-rbw/2, rbw/2] (such that [3] is automatically fulfilled) and 0 everywhere else, the only way to fulfill [5] is to take rbw = 1. Hence, for this particular choice of windowing function 
+By comparing eq [6] and eq [3], we arrive at the interesting conclusion that the windowing function should be normalized with a linear summation for coherent signal measurements in Vpk^2 and with a quadratic sum for power spectral densities in Vpk^2/Hz. We actually decide to make sure both conditions are fulfilled by defining the rbw associated to a given filtering window as:
+
+rbw = sum(f_n^2)/sum(f_n)   [7]
+
+With this choice, the correct results are retrieved if we make all calculations in Vpk^2, and divide the results by the rbw to convert them in Vpk^2/Hz.
+
+For this reason, the rbw is not exactly the width at 3 dB of the filter spectrum, but actually depends on the precise shape of the window over the whole frequency range.
 
 ## IQ mode
 
