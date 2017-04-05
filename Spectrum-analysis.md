@@ -53,19 +53,21 @@ but the oscillation is also present, with a reduced contrast on the neighboring 
 
 On the other hand, let's consider a white Gaussian noise with variance 1. From Wiener Khintchine theorem, it should correspond to a flat spectrum of value 2 pi. From equation [2], since the variance of A_m fulfills Wiener Khintchine theorem, we deduce that the windowing function should fulfill:
 
-sum(F_m^2) = 1                       [5]
+sum(F_m^2) = 1                       [7]
 
 Using Parseval's theorem, this is equivalent to
 
-sum(f_n^2) = 1                       [6]
+sum(f_n^2) = 1                       [8]
 
-By comparing eq [6] and eq [3], we arrive at the interesting conclusion that the windowing function should be normalized with a linear summation for coherent signal measurements in Vpk^2 and with a quadratic sum for power spectral densities in Vpk^2/Hz. We actually decide to make sure both conditions are fulfilled by defining the rbw associated to a given filtering window as:
+By comparing eq [8] and eq [5], we arrive at the interesting conclusion that the windowing function should be normalized with a linear summation for coherent signal measurements in Vpk^2 and with a quadratic summation for power spectral densities in Vpk^2/Hz. This is the time-domain counterpart of the fact that coherent signals are only sensitive to a single value of F_m, while noise spectra are integrated over the whole spectrum of the filtering window (eq [4] and [7]). 
 
-rbw = sum(f_n^2)/sum(f_n)   [7]
+In pyrpl, we actually decided to make sure both conditions are fulfilled simultaneously by defining the rbw of a given  filtering window to be:
+
+rbw = sum(f_n^2)/sum(f_n)   [9]
 
 With this choice, the correct results are retrieved if we make all calculations in Vpk^2, and divide the results by the rbw to convert them in Vpk^2/Hz.
 
-For this reason, the rbw is not exactly the width at 3 dB of the filter spectrum, but actually depends on the precise shape of the window over the whole frequency range.
+For this reason, the rbw is not exactly the width at 3 dB of the filter spectrum, but actually depends on the precise shape of the window over the whole frequency range via eq [9].
 
 ## IQ mode
 
