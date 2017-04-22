@@ -116,48 +116,10 @@ And a "iq-area" where one can choose `center_frequency` and `input`. I guess thi
 ## IQ mode with proper anti-aliasing filter
 When the IQ mode is used, a part of the broadband spectrum of the two quadratures is to be sampled at a significantly reduced sampling rate in order to increase the number of points in the spectrum, and thereby resolution bandwidth. Aliasing occurs if significant signals above the scope sampling rate are thereby under-sampled by the scope, and results in ghost peaks in the spectrum. The ordinary way to get rid of this effect is to use excessive digital low-pass filtering with cutoff frequencies slightly below the scope sampling rate, such that any peaks outside the band of interest will be rounded off to zero. The following code implements the design of such a low-pass filter (we choose an elliptical filter for maximum steepness):
 
-
-      decimation = 4  # we should implement the filter at least at 4x the scope sampling frequency
-      import numpy as np
-      from scipy import signal
-      import matplotlib.pyplot as plt
-      %matplotlib inline
-      M = float(decimation) # moving average filter length
-      
-      wp = 0.8/decimation # passband ends at xx% of nyquist frequency
-      ws = 1.0/decimation # stopband starts at yy% of nyquist frequency
-      gpass = 10. # jitter in passband (dB)
-      gstop = 20.*np.log10(2**14)  # attenuation in stopband (dB)
-      #gstop = 60  #60 dB attenuation would only require a 6th order filter
-      N, Wn = signal.ellipord(wp=wp, ws=ws, gpass=gpass, gstop=gstop, analog=False)  # get filter order
-      z, p, k = signal.ellip(N, gpass, gstop, Wn, 'low', False, output='zpk')  # get coefficients
-      b, a = signal.ellip(N, gpass, gstop, Wn, 'low', False, output='ba')  # get coefficients
-      w, h = signal.freqz(b, a, worN=2**16)
-      ww = np.pi  # scale factor for frequency axis (original frequency axis goes up to 2 pi)
-      h_abs = 20 * np.log10(abs(h))
-      plt.plot(w/ww, h_abs)
-      mavg = np.sin(w*float(M)/2.0)/(sin(w/2.0)*float(M))
-      mavg_abs = 20 * np.log10(abs(mavg))
-      plt.plot(w/ww, mavg_abs + h_abs)
-      plt.title('Elliptical lowpass filter of order %d'%N)
-      plt.xlabel('Frequency/Nyquist frequency')
-      plt.ylabel('Amplitude (dB)')
-      plt.grid(which='both', axis='both')
-      plt.fill([ws, max(w/ww), max(w/ww), ws], [max(habs), max(habs), -gstop, -gstop], '0.9', lw=0) # stop
-      plt.fill([wp, min(w/ww), min(w/ww), wp], [min(habs), min(habs), -gpass, -gpass], '0.9', lw=0) # stop
-      plt.axis([min(w/ww), max(w/ww), min(habs)-5, max(habs)+5])
-      plt.show()
-      
-      print "Final biquad coefficients [b0, b1, b2, a0, a1, a2]:" 
-      for biquad in signal.zpk2sos(z, p, k):
-          print biquad
-
-
-import numpy as np
+    
+    import numpy as np
     from scipy import signal
     import matplotlib.pyplot as plt
-    #%matplotlib gtk
-
 
     # the overall decimation value
     decimation = 8
