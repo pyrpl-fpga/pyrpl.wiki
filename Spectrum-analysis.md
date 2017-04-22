@@ -151,3 +151,5 @@ When the IQ mode is used, a part of the broadband spectrum of the two quadrature
       print "Final biquad coefficients [b0, b1, b2, a0, a1, a2]:" 
       for biquad in signal.zpk2sos(z, p, k):
           print biquad
+
+![Resulting filter](https://github.com/lneuhaus/pyrpl/blob/master/doc/specan_filter.png)
