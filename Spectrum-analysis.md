@@ -152,4 +152,76 @@ When the IQ mode is used, a part of the broadband spectrum of the two quadrature
       for biquad in signal.zpk2sos(z, p, k):
           print biquad
 
+
+import numpy as np
+    from scipy import signal
+    import matplotlib.pyplot as plt
+    #%matplotlib gtk
+
+
+    # the overall decimation value
+    decimation = 8
+
+    # elliptical filter runs at ell_factor times the decimated scope sampling rate
+    ell_factor = 4
+
+    wp = 0.8/ell_factor # passband ends at xx% of nyquist frequency
+    ws = 1.0/ell_factor # stopband starts at yy% of nyquist frequency
+    gpass = 5. # jitter in passband (dB)
+    gstop = 20.*np.log10(2**14)  # attenuation in stopband (dB)
+    #gstop = 60  #60 dB attenuation would only require a 6th order filter
+    N, Wn = signal.ellipord(wp=wp, ws=ws, gpass=gpass, gstop=gstop, analog=False)  # get filter order
+    z, p, k = signal.ellip(N, gpass, gstop, Wn, 'low', False, output='zpk')  # get coefficients for implementation
+    b, a = signal.ellip(N, gpass, gstop, Wn, 'low', False, output='ba')  # get coefficients for plotting
+    w, h = signal.freqz(b, a, worN=2**16)
+    ww = np.pi# / 62.5  # scale factor for frequency axis (original frequency axis goes up to 2 pi)
+
+    # extent w to see what happens at higher frequencies
+    w = np.linspace(0, np.pi, decimation/ell_factor*2**16, endpoint=False)
+    # fold the response of the elliptical filter
+    hext = []
+    for i in range(decimation/ell_factor):
+        if i%2 ==0:
+            hext += list(h)
+        else:
+            hext += reversed(list(h))
+    h = np.array(hext)
+    # elliptical filter
+    h_abs = 20 * np.log10(abs(h))
+
+    # 4th order lowpass filter after IQ block with cutoff of decimated scope sampling rate
+    cutoff = np.pi/decimation
+    butter = 1.0/(1.+1j*w/cutoff)**4
+    butter_abs = 20 * np.log10(abs(butter))
+
+    # moving average decimation filter
+    M = float(decimation) # moving average filter length
+    mavg = np.sin(w*float(M)/2.0)/(sin(w/2.0)*float(M))
+    mavg_abs = 20 * np.log10(abs(mavg))
+
+    # plot everything together and individual parts
+    h_tot = h_abs + mavg_abs + butter_abs
+    plt.plot(w/ww, h_tot, label="all")
+    plt.plot(w/ww, h_abs, label="elliptic filter")
+    plt.plot(w/ww, butter_abs, label="butterworth filter")
+    plt.plot(w/ww, mavg_abs, label="moving average filter")
+
+
+    plt.title('Elliptical lowpass filter of order %d, decimation %d, ell_factor %d'%(N, decimation, ell_factor))
+    plt.xlabel('Frequency (MHz)')
+    plt.ylabel('Amplitude (dB)')
+    plt.grid(which='both', axis='both')
+    plt.fill([ws/ww*np.pi/decimation*ell_factor, max(w/ww), max(w/ww), ws*np.pi/ww/decimation*ell_factor], [max(h_abs), max(h_abs), -gstop, -gstop], '0.9', lw=0) # stop
+    plt.fill([wp/ww*np.pi/decimation*ell_factor, min(w/ww), min(w/ww), wp*np.pi/ww/decimation*ell_factor], [min(h_abs), min(h_abs), -gpass, -gpass], '0.9', lw=0) # stop
+    plt.axis([min(w/ww), max(w/ww), min(h_abs)-5, max(h_abs)+5])
+    plt.legend()
+    plt.show()
+    plt.savefig('c://lneuhaus//github//pyrpl//doc//specan_filter.png',DPI=300)
+
+    print "Final biquad coefficients [b0, b1, b2, a0, a1, a2]:" 
+    for biquad in signal.zpk2sos(z, p, k):
+        print biquad
+
 ![Resulting filter](https://github.com/lneuhaus/pyrpl/blob/master/doc/specan_filter.png)
+
+We see that a filter of 8th order, consisting of 4 sequential biquads is required. Since we do not require the span / sampling rate of the spectrum analyzer to be above roughly 5 MHz, we may implement the four biquads sequentially. Furthermore, for even lower values of the span, the filter can be fed with a reduced clock rate equal to the scope decimation factor divided by the variable 'decimation' in the filter design code above (4 in the example). This however requires standard decimation
