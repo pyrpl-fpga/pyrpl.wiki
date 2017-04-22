@@ -136,7 +136,7 @@ When the IQ mode is used, a part of the broadband spectrum of the two quadrature
     z, p, k = signal.ellip(N, gpass, gstop, Wn, 'low', False, output='zpk')  # get coefficients for implementation
     b, a = signal.ellip(N, gpass, gstop, Wn, 'low', False, output='ba')  # get coefficients for plotting
     w, h = signal.freqz(b, a, worN=2**16)
-    ww = np.pi# / 62.5  # scale factor for frequency axis (original frequency axis goes up to 2 pi)
+    ww = np.pi / 62.5  # scale factor for frequency axis (original frequency axis goes up to 2 pi)
 
     # extent w to see what happens at higher frequencies
     w = np.linspace(0, np.pi, decimation/ell_factor*2**16, endpoint=False)
@@ -186,4 +186,6 @@ When the IQ mode is used, a part of the broadband spectrum of the two quadrature
 
 ![Resulting filter](https://github.com/lneuhaus/pyrpl/blob/master/doc/specan_filter.png)
 
-We see that a filter of 8th order, consisting of 4 sequential biquads is required. Since we do not require the span / sampling rate of the spectrum analyzer to be above roughly 5 MHz, we may implement the four biquads sequentially. Furthermore, for even lower values of the span, the filter can be fed with a reduced clock rate equal to the scope decimation factor divided by the variable 'decimation' in the filter design code above (4 in the example). This however requires standard decimation
+We see that a filter of 8th order, consisting of 4 sequential biquads is required. Since we do not require the span / sampling rate of the spectrum analyzer to be above roughly 5 MHz, we may implement the four biquads sequentially. Furthermore, for even lower values of the span, the filter can be fed with a reduced clock rate equal to the scope decimation factor divided by the variable 'decimation' in the filter design code above (4 in the example). For the aliasing of the lowpass filter passband not to cause problems in this case, we must in addition use the 4th order butterworth lowpass already available from the IQ module and the moving average filter of the scope. Then, as the plot shows, we can be sure that no aliasing occurs, given that no aliasing from the ADCs is present (should be guaranteed by analog Red Pitaya design). 
+
+The problem with our scheme is the complexity of introducing 2 (for the two quadratures) 4-fold biquads. This will not fit into the current design and must therefore be postponed to after the FPGA cleanup.
