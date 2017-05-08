@@ -9,8 +9,10 @@ The procedure is the following:
 - I open my ubuntu virtualbox on my laptop with integrated SD card reader.
 - To make sure the SD card will be visible in the virtualbox, I go to configuration/usb and enable the sd card reader (which appears there on my windows system)
 - I open the ubuntu virtual machine and install gparted and dosfstools with the commands
+
     sudo apt-get install gparted
     sudo apt-get install dosfstools
+
 - I insert the sd card in the reader and launch gparted
     sudo gparted /dev/sdb
 on the corresponding device (/dev/sdb in this case but can be found with "dmesg | tail")
