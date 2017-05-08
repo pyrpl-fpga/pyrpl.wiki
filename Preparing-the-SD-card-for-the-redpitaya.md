@@ -13,9 +13,10 @@ The procedure is the following:
       sudo apt-get install gparted
       sudo apt-get install dosfstools
 
-- I insert the sd card in the reader and launch gparted
+- I insert the sd card in the reader and launch gparted on the corresponding device (/dev/sdb in this case but can be found with "dmesg | tail")
+
       sudo gparted /dev/sdb
-on the corresponding device (/dev/sdb in this case but can be found with "dmesg | tail")
+
 - In the gparted interface, delete all existing partitions, create a partition map if there is not already one, then create 1 fat32 partition with the maximum space available. To execute these operations, it is necessary to unmount the corresponding partitions (can be done within gparted)
 - Once formatted, right click to set the flag "boot" to that partition !!!!!
 - Close gparted, remount the sd card (by simply unplugging/replugging it), and copy all files at the root of the sd card (normally mounted somewhere in /media/xxxx)
