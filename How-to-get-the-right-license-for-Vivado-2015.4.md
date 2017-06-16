@@ -1,7 +1,6 @@
-After having created an account on [www.xilinx.com](www.xilinx.com), go to [https://www.xilinx.com/member/forms/license-form.html](https://www.xilinx.com/member/forms/license-form.html).
-
-
-
+- After having created an account on [www.xilinx.com](www.xilinx.com), go to [https://www.xilinx.com/member/forms/license-form.html](https://www.xilinx.com/member/forms/license-form.html).
+- Fill out your name and address and click "next". 
+- blabla
 
 
 
