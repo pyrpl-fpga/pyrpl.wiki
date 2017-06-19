@@ -8,4 +8,4 @@
 
 Voila!
 
-This problem is also discussed in issue with successful screenshots [#272](https://github.com/lneuhaus/pyrpl/issues/272).
+This problem is also discussed in issue [#272](https://github.com/lneuhaus/pyrpl/issues/272) with screenshots of successful installations.
