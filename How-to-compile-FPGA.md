@@ -1,2 +1,4 @@
 - Install Vivado 2015.4 from [here]([https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html)), or directly use the [windows[windows web-installer](https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDK_2015.4_1118_2_Win64.exe&akdm=0).
 - get a license as described on [this page](https://github.com/lneuhaus/pyrpl/wiki/How-to-get-the-right-license-for-Vivado-2015.4)
+- navigate into the your_pyrpl_root_directory/pyrpl/fpga, and execute make (in linux) or make.bat (windows)
+- the compilation of the FPGA code should take between 10 and 30 minutes, depending on your computer, and finish successfully
