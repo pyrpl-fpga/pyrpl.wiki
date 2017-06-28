@@ -14,7 +14,7 @@ The installation created the [virtual environment](https://conda.io/docs/using/e
 
 Solution:
 
-First make sure that you are in the virtual environment pyrpl-env. This can be accomplished by various ways:
+Make sure that you are in the virtual environment pyrpl-env. This can be accomplished by various ways:
 - Launch Jupyter console or notebook from the Anaconda navigator after having selected the pyrpl-env environment and load pyrpl from there.
 - Execute the following command in your terminal to activate the pyrpl-env environment: `C:\Users\YOUR_USERNAME\Anaconda3\Scripts\activate pyrpl-env`. Of course, you should insert your own username, and possibly replace the initial part of the command with the actual conda installation directory on your computer. After this, load Python, Jupyter, Ipython or the notebook as usual from the same terminal. 
 - Change the path in the batch file / link that you use to launch python. Instead of calling the executables in `C:\Users\YOUR_USERNAME\Anaconda3\Scripts\***' or the equivalent directory on your computer, use the ones in `C:\Users\YOUR_USERNAME\Anaconda3\envs\pyrpl-env\Scripts\***'. Your python terminal will be directly in the right environment 'pyrpl-env'.  
