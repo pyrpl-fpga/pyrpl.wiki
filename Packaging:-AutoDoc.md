@@ -1,4 +1,4 @@
-For the automatic documentation to work, please follow the [code style guidelines for docstrings](https://github.com/lneuhaus/pyrpl/wiki/Coding-style-guide#docstrings).
+For the automatic documentation to work, please follow the [code style guidelines for docstrings](https://github.com/lneuhaus/pyrpl/wiki/Code:-Coding-style-guide#docstrings).
 
 A few useful links (from issue #85):
 
