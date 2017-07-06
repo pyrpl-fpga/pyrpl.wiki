@@ -6,5 +6,5 @@ activate py34
 python setup.py develop
 cd scripts
 pip install pyinstaller
-pyinstaller --onefile run_pyrpl.py
+pyinstaller --clean --onefile --distpath ../../dist -n pyrpl ./run_pyrpl.py
 ```
