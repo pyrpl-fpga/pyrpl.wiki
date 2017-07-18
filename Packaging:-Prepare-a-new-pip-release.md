@@ -19,7 +19,7 @@ python setup.py sdist
 python setup.py bdist_wheel --universal
 
 # Last, make a windows executable file
-pyinstaller --clean --onefile --distpath dist -n pyrpl ./scripts/run_pyrpl.py
+pyinstaller pyrpl.spec
 
 # Eventually we upload the distribution using twine:
 twine upload dist/*
