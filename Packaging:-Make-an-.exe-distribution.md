@@ -7,3 +7,8 @@ python setup.py develop
 pip install pyinstaller
 pyinstaller --clean --onefile --distpath dist -n pyrpl ./scripts/run_pyrpl.py
 ```
+
+We now use spec files in order to include the fpga bitfile in the bundle. This requires only
+```
+pyinstaller pyrpl.spec
+```
