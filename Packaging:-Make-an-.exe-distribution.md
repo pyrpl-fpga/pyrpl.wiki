@@ -10,7 +10,10 @@ pyinstaller --clean --onefile --distpath dist -n pyrpl ./scripts/run_pyrpl.py
 
 We now use spec files in order to include the fpga bitfile in the bundle. This requires only
 ```
-pyi-makespec --onefile -n pyrpl pyrpl ./scripts/run_pyrpl.py
-# add datas section to the file and modify output filename...
+pyi-makespec --onefile -n pyrpl ./scripts/run_pyrpl.py
+# add datas section to the file...
+# datas=[('pyrpl/fpga/red_pitaya.bin', 'pyrpl/fpga'),
+         ('pyrpl/monitor_server/monitor_server*',
+          'pyrpl/monitor_server')],
 pyinstaller pyrpl.spec
 ```
