@@ -21,3 +21,8 @@ The procedure is the following:
 - Once formatted, right click to set the flag "boot" to that partition !!!!!
 - Close gparted, remount the sd card (by simply unplugging/replugging it), and copy all files at the root of the sd card (normally mounted somewhere in /media/xxxx)
 - Eject the card, that should be fine.
+
+# Typical SD card issues
+
+## The SD card partition shown in windows explorer is significantly smaller than the nominal card capacity
+We recommend to use a program such as [SD card formatter](https://www.sdcard.org/downloads/formatter_4/index.html) to re-format the SD card.
