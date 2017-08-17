@@ -13,7 +13,8 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
 * keep the maximum width of docstring lines to 79 characters (i.e. 79 characters counted from the first non-whitespace character of the line) 
 * stay consistent with existing docstrings
 * you should make use of the [markup syntax](https://pythonhosted.org/an_example_pypi_project/sphinx.html) allowed by sphinx
-* stick to the example below (TODO: replace this with googly/sphinxy-style docstring example)
+* we use [docstrings in google-style](http://google.github.io/styleguide/pyguide.html?showone=Comments#Comments), together with the sphinx-extension napoleon to format them somewhat like the [harder-to-read sphinx docstrings](https://pythonhosted.org/an_example_pypi_project/sphinx.html#function-definitions)
+* the guidelines are summarized in the example below
     
       
       class SoundScope(Module):  
