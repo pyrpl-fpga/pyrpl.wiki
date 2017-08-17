@@ -7,6 +7,14 @@ Other interesting policies that we should gladly accept are given here.
 [Django style guide](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/coding-style/)
 
 
+## Naming conventions
+* Capital letters for each new word in class names, such as `class TestMyClass(object):`.
+* Lowercase letters with underscores for functions, such as `def test_my_class():`.
+* Any methods or attributes of objects that might be visible in the user API (i.e. which are not themselves hidden) should serve an actual purpose, i.e. `pyrpl.lockbox.lock()`, `pyrpl.rp.iq.bandwidth` and so on. 
+* Any methods or attributes that are only used internally should be hidden from the API by preceeding the name with an underscore, such as `pyrpl.rp.scope._hidden_attribute` or `pyrpl.spectrum_analyzer._setup_something_for_the_measurement()`.
+* Anything that is expected to return immediately and does not require an argument should be a property, asynchronous function calls or one that must pass arguments are implemented as methods.
+
+
 ## Docstrings
 Since we use sphinx for automatic documentation generation, we must ensure consistency of docstrings among all files in order to generate a nice documentation: 
 * follow [PEP257](https://www.python.org/dev/peps/pep-0257/) --- please read it **now**!!!
@@ -55,11 +63,3 @@ Since we use sphinx for automatic documentation generation, we must ensure consi
                   NotImplementedError -- the given channel is not available
                   CannotHearAnythingException -- selected volume is too loud
               """
-
- 
-## Naming conventions
-* Capital letters for each new word in class names, such as `class TestMyClass(object):`.
-* Lowercase letters with underscores for functions, such as `def test_my_class():`.
-* Any methods or attributes of objects that might be visible in the user API (i.e. which are not themselves hidden) should serve an actual purpose, i.e. `pyrpl.lockbox.lock()`, `pyrpl.rp.iq.bandwidth` and so on. 
-* Any methods or attributes that are only used internally should be hidden from the API by preceeding the name with an underscore, such as `pyrpl.rp.scope._hidden_attribute` or `pyrpl.spectrum_analyzer._setup_something_for_the_measurement()`.
-* Anything that is expected to return immediately and does not require an argument should be a property, asynchronous function calls or one that must pass arguments are implemented as methods.
