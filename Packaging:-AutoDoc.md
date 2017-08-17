@@ -4,6 +4,8 @@ cd doc/sphinx
 make html
 ```
 
+An extensive discussion of the (automatic) documentation can be found in issue #291.
+
 A few useful links and older information (from issue #85):
 
 * We should implement this in order to view the autodoc online, preferentially by having travis perform a build of the autodoc at each commit: https://daler.github.io/sphinxdoc-test/includeme.html
