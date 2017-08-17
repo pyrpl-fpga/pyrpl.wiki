@@ -14,4 +14,4 @@ A few useful links and older information (from issue #85):
 `make html`
 
 Current version of autodoc:
-https://github.com/lneuhaus/pyrpl/blob/refactor_registers/doc/sphinx/build/html/pyrpl.html
+https://github.com/lneuhaus/pyrpl/blob/master/doc/sphinx/build/html/pyrpl.html
