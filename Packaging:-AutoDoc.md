@@ -1,6 +1,10 @@
-For the automatic documentation to work, please follow the [code style guidelines for docstrings](https://github.com/lneuhaus/pyrpl/wiki/Code:-Coding-style-guide#docstrings).
+For the automatic documentation to work, please follow the [code style guidelines for docstrings](https://github.com/lneuhaus/pyrpl/wiki/Code:-Coding-style-guide#docstrings). To compile the autodoc with sphinx, simply install sphinx > 1.3 (`pip install sphinx`) and type (starting from the pyrpl root directory)
+```
+cd doc/sphinx
+make html
+```
 
-A few useful links (from issue #85):
+A few useful links and older information (from issue #85):
 
 * We should implement this in order to view the autodoc online, preferentially by having travis perform a build of the autodoc at each commit: https://daler.github.io/sphinxdoc-test/includeme.html
 * The good commands for building autodoc are described here: http://gisellezeno.com/tutorials/sphinx-for-python-documentation.html
