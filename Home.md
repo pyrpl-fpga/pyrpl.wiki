@@ -1,3 +1,9 @@
+23/8/2017: This wiki has now been fully migrated to the documentation at [pyrpl.rtfd.io](pyrpl.rtfd.io). If you have something to document, you should rather modify the documentation in the docs-folder of the repo than the files here, since it will become impossible to track wiki changes in the future. 
+
+----------------
+old wiki
+----------------
+
 Welcome to the pyrpl wiki!
 
 Let's try to put the developer info, such as explanations on how the code is structured etc., into this wiki instead of the issues section. That way, the info will survive after the issues have been closed! 
