@@ -14,6 +14,27 @@ However, a possible improvement, which would not require any changes of the unde
 
 In the following, we discuss the normalization of windowing functions, and then, the basic principle of operation of the two modes "iq" and "baseband".
 
+## Definitions:
+
+|name|definition|
+|---|---|
+|  Original time series | x[k], 0<=k<N   | 
+| Fourier Transform  | X[r] = sum_k x[k] exp(-2 i pi r k/N)  |
+|Inverse Fourier Transform (equivalently)|x[k] = 1/N sum_r X[r] exp(2 i pi k r/N)|
+|Time window|w[k]|
+|Fourier transformed time window|W[r]|
+|Singly averaged spectrum|Y[r]=sum_k x[k] w[k] exp(-2 i pi r k/N)|
+
+We can show that the Fourier transform of the product is the convolution of the Fourier Transforms, such that:
+
+Y[r] = 1/N sum_r' X[r'] W[r-r']
+
+To make sure the windowing function is well normalized, and to define the noise equivalent bandwidth of a given windowing function, we will study the 2 limiting cases where the initial time series is either a sinusoid or a gaussian distributed white noise.
+
+### Sinusoidal input
+
+### White noise input
+
 ## Normalization of windowing functions
 
 The Fourier transform of the series a_n is defined by
