@@ -5,7 +5,7 @@ Inspiration comes from Oppenheim & Schaefer 1975 and from [Agilent](http://cp.li
 The spectrum analyzer in Pyrpl estimates the spectrum of internal or external signals by performing Fast-Fourier Transforms of traces recorded by the scope. Since in the current version of Pyrpl, the stream of data from the scope is made of discontiguous segments of 2^14 samples, we are currently using the [Bartlett](https://en.wikipedia.org/wiki/Bartlett%27s_method) method, which consists in the following steps:
 
 1. Each segment is multiplied by a symmetric window function of the same size.
-1. the DFT of individual segments is performed.
+1. the DFT of individual segments is performed. The segment is padded before the FFT by a number of 0s to provide more points in the estimated spectrum than in the original time segment.
 1. The square modulus of the resulting periodograms are averaged to give the estimate of the spectrum, with the same size as the initial time-segments.
 
 A variant of this method is the [Welch](https://en.wikipedia.org/wiki/Welch%27s_method) method, in which the segments are allowed to be overlapping with each other. The advantage is that when a narrow windowing function (ie a large number of "points-per-bandwidth" in the frequency domain) is used, the points far from the center of the time-segments have basically no weight in the result. With overlapping segments, it is basically possible to move the meaningful part of the window over all the available data. This is the basic principle of real-time spectrum analyzers. This cannot be implemented "as is" since the longest adjacent time-traces at our disposal is 2^14 sample long.
@@ -23,17 +23,77 @@ In the following, we discuss the normalization of windowing functions, and then,
 |Inverse Fourier Transform (equivalently)|x[k] = 1/N sum_r X[r] exp(2 i pi k r/N)|
 |Time window|w[k]|
 |Fourier transformed time window|W[r]|
-|Singly averaged spectrum|Y[r]=sum_k x[k] w[k] exp(-2 i pi r k/N)|
+|Singly averaged spectrum (in V_pk) | Y[r]=sum_k x[k] w[k] exp(-2 i pi r k/N)|
+|Singly averaged spectrum (in Vrms^2/Hz) | Z(r) = \|Y(r)\|^2/ (2 rbw)|
 
 We can show that the Fourier transform of the product is the convolution of the Fourier Transforms, such that:
 
-Y[r] = 1/N sum_r' X[r'] W[r-r']
+Y[r] = 1/N sum_r' X[r'] W[r-r']     (1)
 
 To make sure the windowing function is well normalized, and to define the noise equivalent bandwidth of a given windowing function, we will study the 2 limiting cases where the initial time series is either a sinusoid or a gaussian distributed white noise.
 
 ### Sinusoidal input
 
+To simplify the calculations, we assume the period of the sinusoid is a multiple of the sampling rate:
+
+x[k] = cos[2 pi m k/N]
+
+= 1/2 (exp[i 2 pi m k/N] + exp[-2 pi i (N - m) k/N])
+
+We obtain the Fourier transform:
+
+X[r] = N/2 (delta[r-m] + delta[r-(N-m)]).
+
+We deduce using (1), that the estimated spectrum is:
+
+Y[r] = 1/2 W[r - m]
+
+To derive the previous equation, we have neglected the negative frequency part of the spectrum by assuming that W[r - (N-m)] had a negligible overlap with w[r-N]. When the center frequency m gets small compared to the bandwidth of the window, this condition is not fulfilled, and the superposition of the negative and positive frequency components lead to an oscillation of the estimator that can go as high as 4 times the correct estimate for quadratic units. We ignore this problem in Pyrpl since it only affects a very small fraction of the spectrum close to DC-frequencies.
+
+From the calculation above, we see that the correct normalization in terms of V_pk (for which the maximum of the spectrum corresponds to the amplitude of the sinusoid) is the one for where max(W[r]) = 2.
+
+Since the windowing functions are peaked in r=0, the above condition can be re-written:
+
+sum_k w[k] = 2
+ 
 ### White noise input
+
+Once the normalization of the filter window has been imposed by the previous condition, we need to define the bandwidth of the window such that noise measurements integrated over frequency give the right variances.
+
+Let's take a window white noise of variance 1. 
+
+<x[k] x[k']> = delta(k-k').
+
+We would like the total spectrum in units of Vrms^2/Hz, integrated from 0 to Nyquist frequency to yield the same variance of 1. This is ensured by the Equivalent noise bandwidth of the filter window. To convert from V_pk^2 to V_rms^2/Hz, the spectrum is divided by the residual bandwidth of the filter window.
+
+Let's calculate:
+
+sum_r <|Y[r]|^2> = < sum_k,k' w[k] x[k] w*[k'] x*[k'] sum_r exp[-2 i pi (k - k') r/N] >
+
+= N < sum_k |x[k] w[k]|^2 >
+
+= N sum_k w[k]^2 <|x[k]|^2>
+
+If we remind that x[k] is a white noise following <|x[k]|^2> = 1, we get:
+
+sum_r <|Y[r]|^2> = N sum_k w[k]^2
+
+So, since we want:
+
+sum_r <|Z[r]|^2> df = 2, (indeed, we want to work with single-sided spectra, such that integrating over positive frequencies is enough)
+
+with df the frequency step in the FFT, and since sum_r <|Z[r]|^2> df = sum_r <|Y[r]|^2> df/ (2 rbw) = N sum_k w[k]^2 df/(2 rbw)
+
+We need to choose:
+
+rbw = N sum_k w[k]^2 df /4
+
+In order to use dimensionless parameters for the filter windows, we can introduce the equivalent noise bandwidth:
+
+ENBW = sum_k w[k]^2/(sum_k w[k])^2 = 1/4 sum_k w[k]^2
+
+rbw = sample_rate ENBW
+
 
 ## Normalization of windowing functions
 
