@@ -32,7 +32,7 @@ Y[r] = 1/N sum_r' X[r'] W[r-r']     (1)
 
 To make sure the windowing function is well normalized, and to define the noise equivalent bandwidth of a given windowing function, we will study the 2 limiting cases where the initial time series is either a sinusoid or a gaussian distributed white noise.
 
-### Sinusoidal input
+## Sinusoidal input
 
 To simplify the calculations, we assume the period of the sinusoid is a multiple of the sampling rate:
 
@@ -46,21 +46,19 @@ X[r] = N/2 (delta[r-m] + delta[r-(N-m)]).
 
 We deduce using (1), that the estimated spectrum is:
 
-Y[r] = 1/2 W[r - m]
-
-To derive the previous equation, we have neglected the negative frequency part of the spectrum by assuming that W[r - (N-m)] had a negligible overlap with w[r-N]. When the center frequency m gets small compared to the bandwidth of the window, this condition is not fulfilled, and the superposition of the negative and positive frequency components lead to an oscillation of the estimator that can go as high as 4 times the correct estimate for quadratic units. We ignore this problem in Pyrpl since it only affects a very small fraction of the spectrum close to DC-frequencies.
+Y[r] = 1/2 (W[r - m] + W[r - (N-m)])
 
 From the calculation above, we see that the correct normalization in terms of V_pk (for which the maximum of the spectrum corresponds to the amplitude of the sinusoid) is the one for where max(W[r]) = 2.
 
-Since the windowing functions are peaked in r=0, the above condition can be re-written:
+Moreover, a reasonable windowing function will only have non-zero Fourier components on the few bins around DC, such that if we measure a pure sinusoid with a frequency far from 0, there wont be any significant overlap between the two terms, and we will measure 2 distinct peaks in the positive and negative frequency regions, each of them with the shape of the Fourier transform of the windowing function. Since the maximum of W[r] is located in r=0, we finally have:
 
 sum_k w[k] = 2
  
-### White noise input
+## White noise input
 
 Once the normalization of the filter window has been imposed by the previous condition, we need to define the bandwidth of the window such that noise measurements integrated over frequency give the right variances.
 
-Let's take a window white noise of variance 1. 
+Let's take a white noise of variance 1. 
 
 <x[k] x[k']> = delta(k-k').
 
@@ -68,11 +66,7 @@ We would like the total spectrum in units of Vrms^2/Hz, integrated from 0 to Nyq
 
 Let's calculate:
 
-sum_r <|Y[r]|^2> = < sum_k,k' w[k] x[k] w*[k'] x*[k'] sum_r exp[-2 i pi (k - k') r/N] >
-
-= N < sum_k |x[k] w[k]|^2 >
-
-= N sum_k w[k]^2 <|x[k]|^2>
+sum_r <|Y[r]|^2> = (...) = N sum_k w[k]^2 <|x[k]|^2>
 
 If we remind that x[k] is a white noise following <|x[k]|^2> = 1, we get:
 
@@ -82,9 +76,7 @@ So, since we want:
 
 sum_r <|Z[r]|^2> df = 2, (indeed, we want to work with single-sided spectra, such that integrating over positive frequencies is enough)
 
-with df the frequency step in the FFT, and since sum_r <|Z[r]|^2> df = sum_r <|Y[r]|^2> df/ (2 rbw) = N sum_k w[k]^2 df/(2 rbw)
-
-We need to choose:
+with df the frequency step in the FFT, we need to choose:
 
 rbw = N sum_k w[k]^2 df /4
 
@@ -92,63 +84,9 @@ In order to use dimensionless parameters for the filter windows, we can introduc
 
 ENBW = sum_k w[k]^2/(sum_k w[k])^2 = 1/4 sum_k w[k]^2
 
+Finally, we get the expression of the rbw:
+
 rbw = sample_rate ENBW
-
-
-## Normalization of windowing functions
-
-The Fourier transform of the series a_n is defined by
-
-A_m = 1/N sum(a_k exp(-2 i pi m k/N))   [1]
-
-With this convention, we need to pay attention that the DC-component is for m=0, and the "negative frequencies" are actually located in the second half of the interval [N/2, N]. Indeed, we can show that because of the discretization, A_{N - m} = A_{-m}
-
-We can also show that the Fourier transform of the product of time series a_n and windowing function f_n, is the convolution of their Fourier Transform:
-
-FT(a_n f_n)_m = A_m * F_m                [2]
-
-Let's first consider the case of a pure sinusoid a_n = cos(2 pi l n/N). The Fourier transform is A_m = (delta(l-m) + delta(l+m))/2. Hence, the Fourier transform is given by 
-
-FT(a_n f_n) = (F_(N-l) + F(l))/2         [3]
-
- Moreover, a reasonable windowing function will only have non-zero Fourier components on the few bins around DC, such that if we measure a pure sinusoid with a frequency far from 0, there wont be any significant overlap between the two terms, and we will measure 2 distinct peaks in the positive and negative frequency regions, each of them with the shape of the Fourier transform of the windowing function.
-
-### Normalization for coherent signals
-
-If we want the maximum value of the peaks to correspond to the amplitude of the sine (that is to say, a correct normalization in terms of Vpk), we need to make sure that the peak value of F_m is 2. Since the maximum of the windowing function is the DC-component F_0, we need to take:
-
-F_0 = 2                                [4]
-
-or equivalently
-
-1/N sum(f_n) = 2                       [5]
-
-To be complete, if the sinusoid has a frequency close to 0, the two terms in [3] take significant values for the same values of frequency, and they will interfere with each other (since they are complex numbers). A consequence of that is that the phase of the signal, which reflects into the complex arguments of F_(N-l) and F(l) starts to play a significant role, and thus, the spectrum is not stationary anymore, but oscillates in time with the frequency of the signal. The oscillations are most visible on the DC bin, where they oscillate between 0 and F(0), with the dependence:
-
-|FT[a_n f_n]|^2 = 4 sin^2(2 pi l/N) [6]
-
-but the oscillation is also present, with a reduced contrast on the neighboring frequency bins. There is not much we can do about it, except maybe to correct to make sure the average value of the oscillations is 1 (instead of 2 in formula [6], due to the fact that negative and positive frequency components both contribute to the averaged spectrum in this regime).
-
-### Normalization for noise spectral density:
-
-
-On the other hand, let's consider a white Gaussian noise with variance 1. From Wiener Khintchine theorem, it should correspond to a flat spectrum of value 2 pi. From equation [2], since the variance of A_m fulfills Wiener Khintchine theorem, we deduce that the windowing function should fulfill:
-
-sum(F_m^2) = 1                       [7]
-
-Using Parseval's theorem, this is equivalent to
-
-sum(f_n^2) = 1                       [8]
-
-By comparing eq [8] and eq [5], we arrive at the interesting conclusion that the windowing function should be normalized with a linear summation for coherent signal measurements in Vpk^2 and with a quadratic summation for power spectral densities in Vpk^2/Hz. This is the time-domain counterpart of the fact that coherent signals are only sensitive to a single value of F_m, while noise spectra are integrated over the whole spectrum of the filtering window (eq [4] and [7]). 
-
-In pyrpl, we actually decided to make sure both conditions are fulfilled simultaneously by defining the rbw of a given  filtering window to be:
-
-rbw = sum(f_n^2)/sum(f_n)   [9]
-
-With this choice, the correct results are retrieved if we make all calculations in Vpk^2, and divide the results by the rbw to convert them in Vpk^2/Hz.
-
-For this reason, the rbw is not exactly the width at 3 dB of the filter spectrum, but actually depends on the precise shape of the window over the whole frequency range via eq [9].
 
 ## IQ mode
 
